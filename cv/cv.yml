@@ -108,13 +108,7 @@ supervision:
     students:
       - { name: "Megane Tresor Tambat", where: "UQO", date: "Since May 2026", topic: "From Support Vectors to Frontier Nodes: A Margin Perspective on Node Classification." }
 
-funding:
-  - { title: "NSERC — Discovery Grant (Principal Investigator)", date: "2025 - 2030", desc: "Research program focused on context modeling and the analysis of dynamic complex systems through graph structures, temporal models, and survival analysis.", amount: "CAD $192,500." }
-  - { title: "Mitacs Globalink (Principal Investigator)", date: "May 2026 - August 2026", desc: "Modeling the sports context for event prediction.", amount: "CAD $6,000." }
-  - { title: "Mitacs Globalink (Principal Investigator)", date: "February 2027 - July 2027", desc: "Complex system modeling using GraphRAG, with an application to co-evolving time series.", amount: "CAD $6,000." }
-  - { title: "Mitacs Accelerate (Principal Investigator) — with Hulotech", date: "Fall 2026", desc: "Cognitive passport modeling in education.", amount: "7 units — CAD $105,000." }
-  - { title: "Mitacs Accelerate (Principal Investigator) — with SOCODEVI", date: "Fall 2026", desc: "Neuro-symbolic learning for semantic matching, applied to international development.", amount: "6 units — CAD $90,000." }
-  - { title: "IMC² Call for Projects (Co-Investigator)", date: "2026 - 2027", desc: "Graph models for differentially private data analysis and the protection of information systems.", amount: "CAD $72,000." }
+# Funding is read from _data/funding.yml (shared with the website).
 
 research:
   - place: "Université du Québec en Outaouais, Gatineau, Quebec"

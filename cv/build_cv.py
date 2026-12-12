@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the downloadable PDF CV.
 
-Reads cv/cv.yml (CV content) and _data/publications.yml (the same publication
-list the website uses), renders cv/template.html.j2, and prints it to
+Reads cv/cv.yml (CV content), plus _data/publications.yml and
+_data/funding.yml (the same publication and funding data the website uses), renders cv/template.html.j2, and prints it to
 assets/cv/Etienne_Tajeuna_CV.pdf with headless Chrome.
 
 Usage:  python3 cv/build_cv.py [--html-only]
@@ -39,8 +39,14 @@ def main():
         authors = p.get("authors") or ""
         p["authors_html"] = Markup(str(escape(authors)).replace("E. Tajeuna", "<strong>E. Tajeuna</strong>"))
 
+    funding = yaml.safe_load((ROOT / "_data" / "funding.yml").read_text(encoding="utf-8"))
+    for a in funding:
+        a["total"] = sum(g["amount"] for p in a["programs"] for g in p["grants"])
+        a["count"] = sum(len(p["grants"]) for p in a["programs"])
+
     env = Environment(loader=FileSystemLoader(CV_DIR), autoescape=False, trim_blocks=True, lstrip_blocks=True)
-    html = env.get_template("template.html.j2").render(cv=cv, pubs=pubs, scholar=SCHOLAR)
+    env.filters["cad"] = lambda n: f"CAD ${n:,.0f}"
+    html = env.get_template("template.html.j2").render(cv=cv, pubs=pubs, funding=funding, scholar=SCHOLAR)
 
     with tempfile.TemporaryDirectory() as tmp:
         html_path = Path(tmp) / "cv.html"

@@ -25,14 +25,6 @@
             project: "Modeling the sports context for event prediction." }
         - { role: "Principal Investigator", period: "Feb.–Jul. 2027", amount: 6000,
             project: "Complex system modeling using GraphRAG, with an application to co-evolving time series." }
-    - program: "Elevate (postdoctoral fellowship)"
-      grants:
-        - { role: "Fellow", period: "2020", amount: 60000,
-            project: "Postdoctoral research fellowship." }
-    - program: "Accelerate (fellowship)"
-      grants:
-        - { role: "Fellow", period: "2020", amount: 30000,
-            project: "Research fellowship." }
 
 - agency: "IMC²"
   name: "Call for projects"

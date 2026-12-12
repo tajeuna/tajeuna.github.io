@@ -50,6 +50,13 @@
   .topic { font-size: 9pt; margin-top: 0.15em; display: flex; align-items: flex-start; }
   .topic svg { color: var(--sub); }
   .amount { margin-top: 0.3em; font-size: 9pt; }
+  .fund-agency { margin: 0.4em 0 0.7em; }
+  .fund-hd { justify-content: space-between; gap: 1em; }
+  .fund-hd b { font-size: 10pt; }
+  .muted { color: var(--muted); }
+  .fund-tot { font-weight: 700; white-space: nowrap; }
+  .fund-agency .row.fund-hd, .fund-agency > .row:first-child { grid-template-columns: 1fr; }
+  .fund-g { padding: 0.1em 0 0.35em 1.2em; }
   .plain { color: var(--sub); font-weight: 700; font-size: 9pt; }
   .research .bul { font-size: 9pt; text-align: justify; hyphens: auto; }
   .research b { font-weight: 700; }
@@ -155,11 +162,21 @@
 <h2>Research and Funding</h2>
 <div class="sec">
   <h3>{{ icon('gear') }}Programs and Grants</h3>
-  {% for f in cv.funding %}
-  <div class="entry">
-    <div class="row"><div class="place ruled">{{ icon('pin') }}{{ f.title }}</div>{{ date(f.date) }}</div>
-    <div class="topic" style="padding-right:calc(var(--date-w) + 1.6em)">{{ icon('topic') }}<span>{{ f.desc }}</span></div>
-    <ul class="dot amount"><li>{{ f.amount }}</li></ul>
+  {% for a in funding %}
+  <div class="fund-agency">
+    <div class="row"><div class="place ruled fund-hd"><span>{{ icon('pin') }}<b>{{ a.agency }}</b> &nbsp;<span class="muted">{{ a.name }}</span></span><span class="fund-tot">{{ a.total | cad }} · {{ a.count }} award{{ 's' if a.count > 1 }}</span></div><div></div></div>
+    {% for p in a.programs %}
+    <h5>– {{ p.program }}</h5>
+    {% for g in p.grants %}
+    <div class="row fund-g">
+      <div>
+        <div class="topic">{{ icon('topic') }}<span>{{ g.project }}</span></div>
+        <ul class="dot amount"><li>{{ g.role }}{% if g.partner %} · Partner: {{ g.partner }}{% endif %}{% if g.units %} · {{ g.units }} units{% endif %} · <b>{{ g.amount | cad }}</b></li></ul>
+      </div>
+      {{ date(g.period) }}
+    </div>
+    {% endfor %}
+    {% endfor %}
   </div>
   {% endfor %}
   <hr class="dash">
