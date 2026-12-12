@@ -1,0 +1,43 @@
+# Research funding, grouped by agency. Rendered by _includes/funding.html
+# on the Funding page and the CV page. Amounts are numbers (CAD) so totals
+# are computed automatically.
+
+- agency: "NSERC"
+  name: "Natural Sciences and Engineering Research Council of Canada"
+  programs:
+    - program: "Discovery Grant"
+      grants:
+        - { role: "Principal Investigator", period: "2025–2030", amount: 192500,
+            project: "Context modeling and the analysis of dynamic complex systems through graph structures, temporal models, and survival analysis." }
+
+- agency: "Mitacs"
+  name: "Mitacs research and training programs"
+  programs:
+    - program: "Accelerate"
+      grants:
+        - { role: "Principal Investigator", period: "Fall 2026", amount: 105000, units: 7, partner: "Hulotech",
+            project: "Cognitive passport modeling in education." }
+        - { role: "Principal Investigator", period: "Fall 2026", amount: 90000, units: 6, partner: "SOCODEVI",
+            project: "Neuro-symbolic learning for semantic matching, applied to international development." }
+    - program: "Globalink Research Internship"
+      grants:
+        - { role: "Principal Investigator", period: "May–Aug. 2026", amount: 6000,
+            project: "Modeling the sports context for event prediction." }
+        - { role: "Principal Investigator", period: "Feb.–Jul. 2027", amount: 6000,
+            project: "Complex system modeling using GraphRAG, with an application to co-evolving time series." }
+    - program: "Elevate (postdoctoral fellowship)"
+      grants:
+        - { role: "Fellow", period: "2020", amount: 60000,
+            project: "Postdoctoral research fellowship." }
+    - program: "Accelerate (fellowship)"
+      grants:
+        - { role: "Fellow", period: "2020", amount: 30000,
+            project: "Research fellowship." }
+
+- agency: "IMC²"
+  name: "Call for projects"
+  programs:
+    - program: "Call for Projects"
+      grants:
+        - { role: "Co-Investigator", period: "2026–2027", amount: 72000, tag: "Cybersecurity",
+            project: "Graph models for differentially private data analysis and the protection of information systems." }

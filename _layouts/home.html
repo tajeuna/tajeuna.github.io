@@ -17,6 +17,7 @@ layout: default
         <span>Co-evolving Time Series</span>
         <span>Survival Analysis</span>
         <span>Knowledge Graphs</span>
+        <span>ML for Cybersecurity</span>
       </div>
       <div class="hero-affil">
         <span class="dot"></span>
@@ -27,6 +28,10 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" class="btn-ghost">Publications</a>
         <a href="{{ '/contact/' | relative_url }}" class="btn-ghost">Contact</a>
       </div>
+      <p class="visit-count" id="visit-count" hidden aria-live="polite">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="vc-num" id="vc-num">0</span> visits
+      </p>
     </div>
     <figure class="hero-photo">
       <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Portrait of Étienne Tajeuna" width="480" height="640" />
@@ -79,6 +84,24 @@ layout: default
   </div>
 </section>
 
+<!-- ── CYBERSECURITY ──────────────────────────────────────── -->
+<section class="cyber">
+  <div class="cyber-inner">
+    <div class="cyber-text">
+      <p class="cyber-eyebrow">Machine Learning for Cybersecurity</p>
+      <h2>Anticipating attacks with graphs and temporal models</h2>
+      <p>I apply data science and machine learning to the security of networks and information systems: intrusion detection, early cyberattack prediction from network traffic, security log analytics, and privacy-preserving data analysis.</p>
+      <a href="{{ '/research/#cybersecurity' | relative_url }}" class="cyber-link">Cybersecurity research →</a>
+    </div>
+    <ul class="cyber-facts">
+      <li><span class="cf-k">Publications</span><span class="cf-v">FPS 2025 · CRiSIS 2025 (LNCS)</span></li>
+      <li><span class="cf-k">Funding</span><span class="cf-v">IMC² project on information-system protection, Co-Investigator</span></li>
+      <li><span class="cf-k">Teaching</span><span class="cf-v">INF6423 Workshop in Cybersecurity and System Reliability</span></li>
+      <li><span class="cf-k">Supervision</span><span class="cf-v">Intrusion detection and security-log modeling theses</span></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ── SELECTED APPLICATIONS ──────────────────────────────── -->
 <section class="apps-strip">
   <div class="apps-inner">
@@ -100,6 +123,48 @@ layout: default
 </section>
 
 {{ content }}
+
+<script>
+/* Home-page visit counter (abacus.jasoncameron.dev, free, no account).
+   Counts one visit per browser session, then refreshes every minute so the
+   number climbs as other people visit. Hidden if the service is unreachable. */
+(function () {
+  var API = 'https://abacus.jasoncameron.dev';
+  var KEY = 'tajeuna-github-io/home-visits';
+  var box = document.getElementById('visit-count');
+  var num = document.getElementById('vc-num');
+  if (!box || !num || !window.fetch) return;
+  var shown = 0, fmt = new Intl.NumberFormat('en-US');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateTo(target) {
+    var from = shown, start = null, dur = reduce ? 0 : Math.min(1400, 300 + (target - from) * 40);
+    shown = target;
+    if (!dur || target <= from) { num.textContent = fmt.format(target); return; }
+    function step(ts) {
+      if (start === null) start = ts;
+      var k = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - k, 3);
+      num.textContent = fmt.format(Math.round(from + (target - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function load(path) {
+    return fetch(API + path + KEY).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && typeof d.value === 'number') { box.hidden = false; animateTo(d.value); }
+      }).catch(function () {});
+  }
+
+  var counted = false;
+  try { counted = sessionStorage.getItem('vc-counted') === '1'; } catch (e) {}
+  load(counted ? '/get/' : '/hit/').then(function () {
+    try { sessionStorage.setItem('vc-counted', '1'); } catch (e) {}
+  });
+  setInterval(function () { if (!document.hidden) load('/get/'); }, 60000);
+})();
+</script>
 
 <style>
 /* ── HERO ───────────────────────────────── */
@@ -227,6 +292,19 @@ layout: default
   gap: .75rem;
   animation: fadeUp .6s .34s ease both;
 }
+
+.visit-count {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+}
+.visit-count[hidden] { display: none; }
+.vc-num { color: var(--accent2); font-variant-numeric: tabular-nums; }
 
 .btn-primary {
   display: inline-block;
@@ -377,6 +455,44 @@ layout: default
 .apps-list .sep { color: var(--border2); }
 
 /* ── RESPONSIVE ─────────────────────────── */
+/* ── CYBERSECURITY BAND ─────────────────── */
+.cyber { padding: 1rem var(--px) 2rem; }
+.cyber-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem 3rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 2rem clamp(1.25rem, 3vw, 2.25rem);
+}
+.cyber-eyebrow {
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin-bottom: .5rem;
+}
+.cyber h2 {
+  font-family: var(--serif); font-weight: 400; font-size: 1.75rem;
+  line-height: 1.2; color: var(--heading); margin-bottom: .8rem;
+}
+.cyber-text p { font-size: .93rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1rem; }
+.cyber-link { font-size: .85rem; font-weight: 500; }
+.cyber-facts { list-style: none; display: grid; gap: .1rem; }
+.cyber-facts li {
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem;
+  padding: .6rem 0; border-top: 1px solid var(--border); font-size: .86rem;
+}
+.cyber-facts li:first-child { border-top: 0; }
+.cf-k { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); padding-top: .15rem; }
+.cf-v { color: var(--text); line-height: 1.5; }
+@media (max-width: 760px) {
+  .cyber-inner { grid-template-columns: 1fr; }
+  .cyber-facts li { grid-template-columns: 1fr; gap: .1rem; }
+}
+
 @media (max-width: 860px) {
   .hero-inner { flex-direction: column-reverse; align-items: flex-start; }
   .hero-photo { width: min(220px, 60vw); }

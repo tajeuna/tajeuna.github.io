@@ -1,0 +1,36 @@
+{% comment %}Funding grouped by agency → program → grants. Data: _data/funding.yml{% endcomment %}
+<div class="funding">
+{% for a in site.data.funding %}
+  {% assign total = 0 %}{% assign count = 0 %}
+  {% for p in a.programs %}{% for g in p.grants %}{% assign total = total | plus: g.amount %}{% assign count = count | plus: 1 %}{% endfor %}{% endfor %}
+  <section class="fund-agency">
+    <header class="fund-hd">
+      <div>
+        <h3 class="fund-agency-name">{{ a.agency }}</h3>
+        <p class="fund-agency-full">{{ a.name }}</p>
+      </div>
+      <div class="fund-total">
+        <span class="fund-total-amt">CAD {% include money.html n=total %}</span>
+        <span class="fund-total-lbl">{{ count }} award{% if count > 1 %}s{% endif %}</span>
+      </div>
+    </header>
+    {% for p in a.programs %}
+    <div class="fund-program">
+      <p class="fund-program-name">{{ p.program }}</p>
+      <ul class="fund-list">
+        {% for g in p.grants %}
+        <li class="fund-row">
+          <span class="fund-period">{{ g.period }}</span>
+          <span class="fund-body">
+            <span class="fund-project">{{ g.project }}</span>
+            <span class="fund-meta">{{ g.role }}{% if g.partner %} · Partner: {{ g.partner }}{% endif %}{% if g.units %} · {{ g.units }} units{% endif %}{% if g.tag %} · <span class="fund-tag">{{ g.tag }}</span>{% endif %}</span>
+          </span>
+          <span class="fund-amount">{% include money.html n=g.amount %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+{% endfor %}
+</div>

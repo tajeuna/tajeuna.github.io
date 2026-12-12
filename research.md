@@ -2,7 +2,7 @@
 layout: page
 title: Research
 eyebrow: Research Program
-lead: Context modeling and the analysis of dynamic complex systems through graph structures, temporal models, and survival analysis.
+lead: Context modeling and the analysis of dynamic complex systems through graph structures, temporal models, and survival analysis, with applications including cybersecurity.
 permalink: /research/
 ---
 
@@ -26,6 +26,46 @@ Time-to-event modeling in dynamic settings, from multi-state survival models of 
 
 With colleagues at LARIM, I work on formal concept analysis, logical rule extraction from knowledge graphs, and knowledge-graph modeling for image recognition and forecasting.
 
+## Machine learning for cybersecurity {#cybersecurity}
+
+A growing part of my program applies data science and machine learning to the security of networks and information systems. Graphs, temporal models, and event prediction lend themselves naturally to security data: network traffic and security logs are relational and evolve over time, and an attack is an event we want to anticipate before it happens.
+
+<div class="card-grid">
+
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Intrusion detection</h3>
+<p>Robust detection of intrusions in IoT and enterprise networks, including adversarial ensembles that use GANs to withstand evasion.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">⏱️</div>
+<h3>Early attack prediction</h3>
+<p>Causal graph modeling of network traffic to anticipate cyberattacks before they unfold, rather than only flagging them afterwards.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📜</div>
+<h3>Security log analytics</h3>
+<p>Graph-based contextual modeling of security logs to surface anomalous behavior and attack patterns.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🔏</div>
+<h3>Privacy-preserving analysis</h3>
+<p>Graph models for differentially private data analysis and the protection of information systems.</p>
+</div>
+
+</div>
+
+### Track record in cybersecurity
+
+- **Publications**: *Causal Graph Modeling of Network Traffic for Early Cyberattack Prediction* (FPS 2025, LNCS); *Adversarial Ensemble Framework: Leveraging GANs for Robust Intrusion Detection in IoT Networks* (CRiSIS 2025, LNCS)
+- **Funding**: Co-Investigator, IMC² project on graph models for differentially private data analysis and the protection of information systems (2026–2027, CAD $72,000)
+- **Teaching**: INF6423 Workshop in Cybersecurity and System Reliability (UQO)
+- **Supervision**: graph-based network intrusion detection (DESS, 2025–2026); graph-based contextual modeling of security logs (professional master's, Polytechnique Montréal, 2025)
+- **Industry**: pattern and anomaly detection at TouchTunes, and early detection of failure symptoms at Ciena
+
 ## Application domains
 
 <div class="card-grid">
@@ -39,7 +79,7 @@ With colleagues at LARIM, I work on formal concept analysis, logical rule extrac
 <div class="card">
 <div class="card-icon">🔐</div>
 <h3>Cybersecurity</h3>
-<p>Graph-based modeling of network traffic and security logs for intrusion and cyberattack prediction.</p>
+<p>Intrusion detection, early cyberattack prediction, security log analytics, and privacy-preserving analysis. <a href="#cybersecurity">More details</a>.</p>
 </div>
 
 <div class="card">
