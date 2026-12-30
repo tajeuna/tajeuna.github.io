@@ -1,0 +1,16 @@
+# Build output and local tooling
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+Gemfile.lock
+cv/cv-preview.html
+
+# PRIVATE: never commit. Source documents, review notes and drafts.
+private/
+/CV_Etienne.pdf
+/Dossier-*.pdf
+/MyProfile*.jpeg
+/academic-presence-claude-code-tasks.md
+.mcp.json
+.claude/settings.local.json
