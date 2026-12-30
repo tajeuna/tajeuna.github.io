@@ -25,6 +25,10 @@ minima:
       url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ"
 
 exclude:
+  # Jekyll's defaults (restated: a custom list replaces them)
+  - vendor
+  - .bundle
+  - node_modules
   - README.md
   - .idea
   - Gemfile
