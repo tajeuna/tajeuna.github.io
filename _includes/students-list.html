@@ -1,0 +1,24 @@
+{% comment %}
+  Supervision record from _data/students.yml, grouped by level.
+  Usage: {% include students-list.html status="current" level=3 %}   (current | completed;
+  level = heading level for the degree groups, default 4)
+  Only students with public: true are listed.
+{% endcomment %}
+{%- assign hl = include.level | default: 4 -%}
+{%- assign levels = "doctoral:Doctoral|research-masters:Research master's|professional-masters:Professional master's|dess:Graduate diploma (DESS)|undergraduate:Undergraduate" | split: "|" -%}
+{%- assign pool = site.data.students.students | where: "status", include.status | where: "public", true -%}
+{%- for lv in levels %}{% assign kv = lv | split: ":" %}
+{%- assign group = pool | where: "level", kv[0] -%}
+{%- if group.size > 0 %}
+<h{{ hl }} class="stu-level">{{ kv[1] }} <span class="stu-n">{{ group.size }}</span></h{{ hl }}>
+<ul class="stu-list">
+  {%- for s in group %}
+  <li>
+    <strong>{{ s.name }}</strong> · {{ s.institution }}{% if s.co_supervisors %}, co-supervised with {{ s.co_supervisors | join: " and " }}{% endif %}
+    <span class="stu-date">{% if s.status == "current" %}since {% include ym.html d=s.start %}{% else %}{% include ym.html d=s.start %}–{% include ym.html d=s.end %}{% endif %}</span>
+    <br><em>{{ s.topic }}</em>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+{%- endfor %}

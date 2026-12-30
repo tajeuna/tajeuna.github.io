@@ -1,0 +1,42 @@
+{% comment %}
+  Publications and funded projects for one research theme.
+  Usage: {% include theme-evidence.html theme="temporal-learning" %}
+  Published papers, plus clearly labelled accepted papers and preprints
+  (status "unverified" is skipped); only awarded + verified grants are listed.
+{% endcomment %}
+{%- assign th = include.theme -%}
+{%- assign grants = "" | split: "" -%}
+{%- for a in site.data.funding %}{% for p in a.programs %}{% for g in p.grants %}
+  {%- if g.themes contains th and g.status == "awarded" and g.verified -%}
+    {%- capture item %}{{ a.agency }} {{ p.program }}|{{ g.period }}|{{ g.role }}|{{ g.project }}{% endcapture -%}
+    {%- assign grants = grants | push: item -%}
+  {%- endif -%}
+{%- endfor %}{% endfor %}{% endfor -%}
+
+<div class="evidence-grid">
+  {%- if grants.size > 0 %}
+  <div class="ev-col">
+    <p class="ev-hd">Funded projects</p>
+    <ul class="ev-list">
+      {%- for it in grants %}{% assign f = it | split: "|" %}
+      <li><span class="ev-title">{{ f[3] }}</span><span class="ev-meta">{{ f[0] }} · {{ f[2] }} · {{ f[1] }}</span></li>
+      {%- endfor %}
+    </ul>
+    <a class="ev-more" href="{{ '/projects/' | relative_url }}">All funding <span aria-hidden="true">→</span></a>
+  </div>
+  {%- endif %}
+  <div class="ev-col">
+    <p class="ev-hd">Related publications</p>
+    <ul class="ev-list">
+      {%- for p in site.data.publications %}
+      {%- if p.themes contains th and p.status != "unverified" %}
+      <li>
+        <span class="ev-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span>
+        <span class="ev-meta">{{ p.venue }}, {{ p.year }}{% if p.status == "preprint" %} · <span class="ev-badge">Preprint</span>{% elsif p.status == "accepted" %} · <span class="ev-badge ev-badge-acc">Accepted</span>{% endif %}</span>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <a class="ev-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+  </div>
+</div>

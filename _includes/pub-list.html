@@ -4,7 +4,7 @@
 <div class="pub-item">
   <span class="pub-year">{{ p.year }}</span>
   <div class="pub-body">
-    <div class="pub-title">{{ p.title }}</div>
+    <div class="pub-title">{{ p.title }}{% if p.status == "accepted" %} <span class="pub-status pub-status-acc">Accepted</span>{% elsif p.status == "preprint" %} <span class="pub-status pub-status-pre">Preprint</span>{% endif %}</div>
     <div class="pub-meta">{{ p.authors | replace: "E. Tajeuna", "<strong>E. Tajeuna</strong>" }} &nbsp;·&nbsp; <span class="pub-venue">{{ p.venue }}</span>{% if p.doi %} &nbsp;·&nbsp; <a href="https://doi.org/{{ p.doi }}">DOI</a>{% elsif p.url %} &nbsp;·&nbsp; <a href="{{ p.url }}">{{ p.link_label | default: "Link" }}</a>{% endif %}</div>
   </div>
 </div>

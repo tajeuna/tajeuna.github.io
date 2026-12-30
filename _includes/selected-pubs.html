@@ -1,0 +1,13 @@
+{% comment %}Selected publications (publications.yml: selected: true), newest first.
+Shared by the homepage and the Publications page.{% endcomment %}
+{%- assign selected = site.data.publications | where: "selected", true | sort: "year" | reverse -%}
+<ol class="sel-pubs">
+  {%- for p in selected %}
+  <li class="sel-pub">
+    <p class="sel-venue"><span>{{ p.venue }}</span> · {{ p.year }}</p>
+    <h3 class="sel-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <p class="sel-authors">{{ p.authors | replace: "E. Tajeuna", "<strong>E. Tajeuna</strong>" }}</p>
+    {%- if p.contribution %}<p class="sel-contrib">{{ p.contribution }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ol>

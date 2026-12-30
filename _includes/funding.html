@@ -7,7 +7,7 @@
     <header class="fund-hd">
       <div>
         <h3 class="fund-agency-name">{{ a.agency }}</h3>
-        <p class="fund-agency-full">{{ a.name }}</p>
+        <p class="fund-agency-full">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</p>
       </div>
       <div class="fund-total">
         <span class="fund-total-amt">CAD {% include money.html n=total %}</span>
@@ -23,7 +23,7 @@
           <span class="fund-period">{{ g.period }}</span>
           <span class="fund-body">
             <span class="fund-project">{{ g.project }}</span>
-            <span class="fund-meta">{{ g.role }}{% if g.partner %} · Partner: {{ g.partner }}{% endif %}{% if g.units %} · {{ g.units }} units{% endif %}{% if g.tag %} · <span class="fund-tag">{{ g.tag }}</span>{% endif %}</span>
+            <span class="fund-meta">{% if g.status == "awarded" %}<span class="fund-status">Awarded</span> · {% endif %}{{ g.role }}{% if g.partner %} · Partner: {{ g.partner }}{% endif %}{% if g.units %} · {{ g.units }} units{% endif %}{% if g.tag %} · <span class="fund-tag">{{ g.tag }}</span>{% endif %}</span>
           </span>
           <span class="fund-amount">{% include money.html n=g.amount %}</span>
         </li>

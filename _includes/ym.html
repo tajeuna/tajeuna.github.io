@@ -1,0 +1,2 @@
+{%- comment -%}Format "YYYY" or "YYYY-MM" as "2026" or "Jan 2026".{%- endcomment -%}
+{%- assign d = include.d | append: "" -%}{%- if d.size == 7 -%}{{ d | append: "-01" | date: "%b %Y" }}{%- else -%}{{ d }}{%- endif -%}
