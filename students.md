@@ -2,54 +2,49 @@
 layout: page
 title: Students
 eyebrow: Student Supervision
-lead: I supervise and co-supervise doctoral, master's, graduate diploma, and undergraduate students in machine learning, graph learning, time series, and knowledge graphs.
+lead: I supervise and co-supervise doctoral, master's, graduate diploma and undergraduate students in graph learning, co-evolving time series, survival analysis, knowledge graphs and cybersecurity.
 permalink: /students/
+seo_title: "Students and Supervision"
+description: "Doctoral, master's, graduate diploma and undergraduate students supervised by Etienne Gael Tajeuna at UQO in graph learning, time series and cybersecurity."
 ---
+{%- assign S = site.data.students -%}
+{%- assign all = S.students | where: "public", true -%}
+{%- assign cur = all | where: "status", "current" -%}
+{%- assign done = all | where: "status", "completed" -%}
+{%- assign levels = "doctoral:Doctoral|research-masters:Research master's|professional-masters:Professional master's|dess:Graduate diploma (DESS)|undergraduate:Undergraduate" | split: "|" -%}
 
-## Current students
+<table class="stu-table">
+  <caption>Supervision record as of {{ S.as_of | date: "%B %Y" }}, including co-supervision</caption>
+  <thead><tr><th scope="col">Level</th><th scope="col">Current</th><th scope="col">Completed</th></tr></thead>
+  <tbody>
+  {%- for lv in levels %}{% assign kv = lv | split: ":" %}
+    {%- assign c = cur | where: "level", kv[0] -%}{%- assign d = done | where: "level", kv[0] -%}
+    <tr><th scope="row">{{ kv[1] }}</th><td>{{ c.size }}</td><td>{{ d.size }}</td></tr>
+  {%- endfor %}
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td>{{ cur.size }}</td><td>{{ done.size }}</td></tr></tfoot>
+</table>
 
-### Doctoral
-- **Sabrina Mefo Fotso** (UQO, co-supervised with Prof. Luigi Logrippo) — *Prediction of information-induced partial order relations in complex systems*
-- **René Manassé Galekwa** (University of Klagenfurt, co-supervised with Dr. Jean Marie Tshimula and Prof. Kyamakya Kyandoghere) — *Enhancing diversification in sports betting: a machine learning perspective*
-- **Furel De Consol Teguimene** (UQO, co-supervised with Prof. Rokia Missaoui) — *Towards transparent and explainable graph representation learning: a neuro-symbolic and rule-formalization approach*
-- **Lorraine Madzontheu Tchio** (UCAC–ESS, co-supervised with Prof. Rokia Missaoui and Dr. Albert Bayebeki) — *Genital schistosomiasis and associated factors among Indigenous populations in the Congo Basin*
+Students work on the three pillars of the [research program]({{ '/research/' | relative_url }}), structural learning, temporal learning and explainable graph intelligence, and on applications from cybersecurity to health and sports analytics. Most students are enrolled at UQO; others are or were enrolled at UQAM, Université de Sherbrooke, Université Laval, Polytechnique Montréal, the University of Klagenfurt (Austria) and UCAC–ESS (Cameroon).
 
-### Research master's
-- **Loïc Franklin Kengni Pokam** (UQO) — *Modeling temporal dynamics and survival analysis in evolving graphs*
-- **Constance Lambert-Tremblay** (UQO) — *Explainable semantic matching of heterogeneous multilingual indicators: a neuro-symbolic approach*
-- **Ibrahima Diaby Sory** (UQO) — *Spatio-temporal modeling of the health context for optimizing resource allocation*
+## Current students {#current}
 
-### Professional master's
-- **Sacko Sekou** (UQO) — *Knowledge graph modeling for predictive analysis of events in soccer*
-- **Mohamed Menasria** (UQO) — *Identifying logical rules from knowledge graphs for forecasting co-evolving time series*
-- **Sarra Yasmine Bali** (UQO) — *Forecasting appeals intake*
-- **Balde Chaikou** (UQO) — *A graph-based approach to predicting the structure of biomedical ontologies*
-- **Yvana Cyllia Dongfack Chewo** (UQO) — *Leveraging the proofs of concept from the 2025 Hackathon*
-- **Missier Elman Vicinth** (UQO) — *Modeling the evolution of substructures in dynamic attributed graphs*
+{% include students-list.html status="current" level=3 %}
 
-### Graduate diploma (DESS)
-- **Zineddine Makhlouf** (UQO, co-supervised with Prof. Nadia Baaziz) — *Knowledge graph modeling of textures for content-based image retrieval*
-- **Fatou Diouf** (UQO) — *A social and media data warehouse for sentiment analysis of sports activities*
-- **Yaya Abdoul Sangare** (UQO) — *From collection to prediction: an analytics pipeline for soccer performance*
+## Former students {#former}
 
-### Undergraduate
-- **Megane Tresor Tambat** (UQO) — *From support vectors to frontier nodes: a margin perspective on node classification*
+{% include students-list.html status="completed" level=3 %}
 
-## Former students
-
-### Doctoral
-- **Patrick Owusu Asante** (Université de Sherbrooke, co-supervised with Prof. Armelle Brun and Prof. Shengrui Wang), 2022–2024 — *Dependency modeling in co-evolving time series*
-
-### Research master's
-- **Ahmed Fahmy Mohamed Fahmy** (UQAM, co-supervised with Prof. Mohamed Bouguessa), 2022–2024 — *Tracking user sentiment changes on social networks*
-- **Florian Philippe** (Université Laval, co-supervised with Prof. Thierry Badard), 2021–2022 — *Geospatial methods and contextual graph enrichment in insurance*
-
-### Professional master's
-- **Willy Herman Talabong Temgoua** (Polytechnique Montréal, co-supervised with Prof. Tarek Ould-Bachir), 2025 — *Graph-based contextual modeling of security logs*
-- **Djamila Benchikh** (UQO, co-supervised with Prof. Mohand Said Allili), 2025 — *Detecting disinformation on social networks with contextual graphs*
-- **Kabem Abdoul Charif Sankara** (UQO), 2025 — *A hospital IT data warehouse and performance analysis*
-- **Ousmane Dieye** (UQO), 2024–2025 — *Behavioral analysis and data integration at Loto-Québec*
-
-### Graduate diploma (DESS)
-- **Lassana Soumaré** (UQO), 2025–2026 — *A graph-based approach to network intrusion detection*
-- **Soukeynatou Samb Diop** (UQO), 2025 — *Context modeling for selecting autoregressive models in co-evolving time series*
+<style>
+.stu-table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 0 0 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: .92rem; }
+.stu-table caption { caption-side: top; text-align: left; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding-bottom: .5rem; }
+.stu-table th, .stu-table td { padding: .55rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+.stu-table td { font-family: var(--mono); text-align: right; }
+@media (max-width: 420px) { .stu-table th, .stu-table td { padding: .5rem .6rem; } .stu-table { font-size: .85rem; } }
+.stu-table thead th { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; background: var(--surface2); }
+.stu-table thead th:not(:first-child) { text-align: right; }
+.stu-table tbody th { font-weight: 400; color: var(--text); }
+.stu-table tfoot th, .stu-table tfoot td { font-weight: 600; color: var(--heading); border-bottom: 0; }
+.prose ul.stu-list li { color: var(--text); }
+.prose ul.stu-list em { color: var(--text-dim); }
+</style>

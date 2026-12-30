@@ -1,2 +1,2 @@
 # tajeuna.github.io
-Academic website of Étienne Tajeuna
+Academic website of Etienne Gael Tajeuna
