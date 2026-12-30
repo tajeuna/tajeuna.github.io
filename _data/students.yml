@@ -1,0 +1,87 @@
+# Student supervision — single source for the Students page, the CV and any
+# counts shown on the site (counts are DERIVED from this list, never typed).
+#
+# level:   doctoral | research-masters | professional-masters | dess | undergraduate
+# status:  current | completed
+# role:    supervisor | co-supervisor | advisor
+# start/end: "YYYY" or "YYYY-MM"
+# public:  true only with the student's permission to be listed (owner confirmed consent for all, 2026-12-30)
+# verified: true once the owner confirms role, dates and topic
+#
+# Data reflects what is currently published on the site (Dec 2026). Conflicts
+# with the CV/CCV are tracked in the private checklist.
+
+as_of: 2026-12-30
+
+students:
+  # ── Doctoral ──────────────────────────────────────────────
+  - { name: "Sabrina Mefo Fotso", level: doctoral, status: current, role: co-supervisor, institution: "UQO",
+      co_supervisors: ["Prof. Luigi Logrippo"], start: "2026",
+      topic: "Prediction of information-induced partial order relations in complex systems", public: true, verified: true }
+  - { name: "René Manassé Galekwa", level: doctoral, status: current, role: co-supervisor, institution: "University of Klagenfurt",
+      co_supervisors: ["Dr. Jean Marie Tshimula", "Prof. Kyamakya Kyandoghere"], start: "2024",
+      topic: "Enhancing diversification in sports betting: a machine learning perspective", public: true, verified: true }
+  - { name: "Furel De Consol Teguimene", level: doctoral, status: current, role: co-supervisor, institution: "UQO",
+      co_supervisors: ["Prof. Rokia Missaoui"], start: "2026",
+      topic: "Towards transparent and explainable graph representation learning: a neuro-symbolic and rule-formalization approach", public: true, verified: true }
+  - { name: "Lorraine Madzontheu Tchio", level: doctoral, status: current, role: co-supervisor, institution: "UCAC–ESS (Cameroon)",
+      co_supervisors: ["Prof. Rokia Missaoui", "Dr. Albert Bayebeki"], start: "2024",
+      topic: "Genital schistosomiasis and associated factors among Indigenous populations in the Congo Basin", public: true, verified: true }
+  - { name: "Patrick Asante Owusu", level: doctoral, status: completed, role: co-supervisor, institution: "Université de Sherbrooke",
+      co_supervisors: ["Prof. Armelle Brun", "Prof. Shengrui Wang"], start: "2022", end: "2024",
+      topic: "Dependency modeling in co-evolving time series", public: true, verified: true }
+
+  # ── Research master's ─────────────────────────────────────
+  - { name: "Loïc Franklin Kengni Pokam", level: research-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-01", topic: "Modeling temporal dynamics and survival analysis in evolving graphs", public: true, verified: true }
+  - { name: "Constance Lambert-Tremblay", level: research-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-01", topic: "Explainable semantic matching of heterogeneous multilingual indicators: a neuro-symbolic approach", public: true, verified: true }
+  - { name: "Ibrahima Diaby Sory", level: research-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-01", topic: "Spatio-temporal modeling of the health context for optimizing resource allocation", public: true, verified: true }
+  - { name: "Ahmed Fahmy Mohamed Fahmy", level: research-masters, status: completed, role: co-supervisor, institution: "UQAM",
+      co_supervisors: ["Prof. Mohamed Bouguessa"], start: "2022", end: "2024",
+      topic: "Tracking user sentiment changes on social networks", public: true, verified: true }
+  - { name: "Florian Philippe", level: research-masters, status: completed, role: co-supervisor, institution: "Université Laval",
+      co_supervisors: ["Prof. Thierry Badard"], start: "2021", end: "2022",
+      topic: "Geospatial methods and contextual graph enrichment in insurance", public: true, verified: true }
+
+  # ── Professional master's ─────────────────────────────────
+  - { name: "Sacko Sekou", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-05", topic: "Knowledge graph modeling for predictive analysis of events in soccer", public: true, verified: true }
+  - { name: "Mohamed Menasria", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-05", topic: "Identifying logical rules from knowledge graphs for forecasting co-evolving time series", public: true, verified: true }
+  - { name: "Sarra Yasmine Bali", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-05", topic: "Forecasting appeals intake", public: true, verified: true }
+  - { name: "Balde Chaikou", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-01", topic: "A graph-based approach to predicting the structure of biomedical ontologies", public: true, verified: true }
+  - { name: "Yvana Cyllia Dongfack Chewo", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2026-01", topic: "Leveraging the proofs of concept from the 2025 Hackathon", public: true, verified: true }
+  - { name: "Missier Elman Vicinth", level: professional-masters, status: current, role: supervisor, institution: "UQO",
+      start: "2025-09", topic: "Modeling the evolution of substructures in dynamic attributed graphs", public: true, verified: true }
+  - { name: "Willy Herman Talabong Temgoua", level: professional-masters, status: completed, role: co-supervisor, institution: "Polytechnique Montréal",
+      co_supervisors: ["Prof. Tarek Ould-Bachir"], start: "2025-05", end: "2025-08",
+      topic: "Graph-based contextual modeling of security logs", public: true, verified: true }
+  - { name: "Djamila Benchikh", level: professional-masters, status: completed, role: co-supervisor, institution: "UQO",
+      co_supervisors: ["Prof. Mohand Said Allili"], start: "2025-01", end: "2025-08",
+      topic: "Detecting disinformation on social networks with contextual graphs", public: true, verified: true }
+  - { name: "Kabem Abdoul Charif Sankara", level: professional-masters, status: completed, role: supervisor, institution: "UQO",
+      start: "2025-01", end: "2025-05", topic: "A hospital IT data warehouse and performance analysis", public: true, verified: true }
+  - { name: "Ousmane Dieye", level: professional-masters, status: completed, role: supervisor, institution: "UQO",
+      start: "2024-09", end: "2025-10", topic: "Behavioral analysis and data integration at Loto-Québec", public: true, verified: true }
+
+  # ── Graduate diploma (DESS) ───────────────────────────────
+  - { name: "Zineddine Makhlouf", level: dess, status: current, role: co-supervisor, institution: "UQO",
+      co_supervisors: ["Prof. Nadia Baaziz"], start: "2025-09",
+      topic: "Knowledge graph modeling of textures for content-based image retrieval", public: true, verified: true }
+  - { name: "Fatou Diouf", level: dess, status: current, role: supervisor, institution: "UQO",
+      start: "2025-09", topic: "A social and media data warehouse for sentiment analysis of sports activities", public: true, verified: true }
+  - { name: "Yaya Abdoul Sangare", level: dess, status: current, role: supervisor, institution: "UQO",
+      start: "2025-09", topic: "From collection to prediction: an analytics pipeline for soccer performance", public: true, verified: true }
+  - { name: "Lassana Soumaré", level: dess, status: completed, role: supervisor, institution: "UQO",
+      start: "2025-09", end: "2026-04", topic: "A graph-based approach to network intrusion detection", public: true, verified: true }
+  - { name: "Soukeynatou Samb Diop", level: dess, status: completed, role: supervisor, institution: "UQO",
+      start: "2025-01", end: "2025-07", topic: "Context modeling for selecting autoregressive models in co-evolving time series", public: true, verified: true }
+
+  # ── Undergraduate ─────────────────────────────────────────
+  - { name: "Megane Tresor Tambat", level: undergraduate, status: current, role: supervisor, institution: "UQO",
+      start: "2026-05", topic: "From support vectors to frontier nodes: a margin perspective on node classification", public: true, verified: true }

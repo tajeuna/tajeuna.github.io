@@ -1,0 +1,9 @@
+# Main navigation (header on every page). Existing routes are preserved;
+# "Funding" keeps its historical /projects/ URL.
+- { title: "Research",             url: "/research/" }
+- { title: "Publications",         url: "/publications/" }
+- { title: "Teaching",             url: "/teaching/" }
+- { title: "Students",             url: "/students/" }
+- { title: "Funding",              url: "/projects/" }
+- { title: "CV",                   url: "/cv/" }
+- { title: "Contact",              url: "/contact/" }
