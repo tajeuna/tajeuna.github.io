@@ -1,0 +1,32 @@
+# Builds the site with the same Jekyll/plugins as GitHub Pages and checks it.
+# Check-only: it never deploys. GitHub Pages keeps publishing from the branch
+# as before. A failing check shows a red ✗ on the commit; fix before relying on it.
+name: Site check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 1 * *"   # monthly, 1st of the month: catches external links that rot
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build (strict)
+        run: bundle exec jekyll build --strict_front_matter
+      - name: Internal links, metadata, sitemap, privacy
+        run: python3 scripts/check_site.py
+      - name: External links (report only)
+        continue-on-error: true
+        run: python3 scripts/check_site.py --external | sed -n '/^External/,$p'
