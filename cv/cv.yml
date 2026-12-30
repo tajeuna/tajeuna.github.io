@@ -1,14 +1,15 @@
 # Content of the downloadable PDF CV (assets/cv/Etienne_Tajeuna_CV.pdf).
-# Publications are read from _data/publications.yml, so they stay in sync with the website.
+# Publications, funding, students and service are read from _data/, so they stay in sync with the website.
 # After editing, rebuild the PDF with:  python3 cv/build_cv.py
 
-name: "Étienne Gael Tajeuna"
-tagline: "Professor of Computer Science • Data Science and Machine Learning"
+name: "Etienne Gael Tajeuna"
+tagline: "Assistant Professor of Computer Science • Director, Computer Science Program"
 contacts:
   - { icon: mail, text: "etiennegael.tajeuna@uqo.ca", url: "mailto:etiennegael.tajeuna@uqo.ca" }
   - { icon: web, text: "tajeuna.github.io", url: "https://tajeuna.github.io" }
   - { icon: link, text: "linkedin.com/in/tajeuna", url: "https://www.linkedin.com/in/tajeuna/" }
-  - { icon: scholar, text: "Google Scholar", url: "https://scholar.google.com/citations?user=zM9JvdMAAAAJ" }
+  - { icon: scholar, text: "Google Scholar", url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ" }
+  - { icon: web, text: "ORCID 0000-0002-0295-1446", url: "https://orcid.org/0000-0002-0295-1446" }
 
 education:
   - degree: "Ph.D. in Computer Science – Data Mining / Machine Learning."
@@ -28,12 +29,12 @@ education:
 
 # Academic appointments and teaching ("Employment" in the template)
 employment:
-  - title: "Professor of Computer Science"
+  - title: "Assistant Professor of Computer Science"
     blocks:
       - place: "Université du Québec en Outaouais (UQO)"
         items:
           - { text: "Director, Computer Science Program", date: "Since May 2026" }
-          - { text: "Professor of Computer Science", date: "Since Fall 2024" }
+          - { text: "Assistant Professor of Computer Science", date: "Since June 2024" }
           - text: "Courses taught:"
             date: "Fall 2024 - present"
             detail: "INF4163 (Database Techniques), INF5173 (Data Mining and Data Warehousing), INF1473 (Data Warehousing and Data Exploration), INF6243 (Learning Techniques), INF6253 (Semantic Web), INF6423 (Workshop in Cybersecurity and System Reliability), INF6083 (Special Topics – Recommender Systems)."
@@ -45,7 +46,7 @@ employment:
       - place: "Université Laval"
         items:
           - text: "Postdoctoral Fellow in Machine Learning (supervisors: Prof. Pascal Germain and Prof. Jacques Corbeil)"
-            date: "2021 - 2023"
+            date: "2021 - 2024"
   - title: "Lecturer"
     blocks:
       - place: "Université de Sherbrooke"
@@ -68,45 +69,7 @@ employment:
               - { text: "Introduction to the fundamentals of graph representation with R" }
               - { text: "Python programming for machine learning" }
 
-supervision:
-  - level: "Doctoral Level"
-    students:
-      - { name: "Sabrina Mefo Fotso", where: "UQO", cosup: "Prof. Luigi Logrippo", date: "Since 2026", topic: "Prediction of Information-Induced Partial Order Relations in Complex Systems." }
-      - { name: "René Manassé Galekwa", where: "University of Klagenfurt (Austria)", cosup: "Dr. Jean Marie Tshimula and Prof. Kyamakya Kyandoghere", date: "Since 2024", topic: "Enhancing Diversification in Sports Betting: A Machine Learning Perspective." }
-      - { name: "Furel De Consol Teguimene", where: "UQO", cosup: "Prof. Rokia Missaoui", date: "Since 2026", topic: "Towards Transparent and Explainable Graph Representation Learning: A Neuro-Symbolic and Rule-Formalization Approach." }
-      - { name: "Lorraine Madzontheu Tchio", where: "UCAC–ESS (Cameroon)", cosup: "Prof. Rokia Missaoui and Dr. Albert Bayebeki", date: "Since 2024", topic: "Genital Schistosomiasis and Associated Factors among Indigenous Populations in the Congo Basin." }
-      - { name: "Patrick Owusu Asante", where: "Université de Sherbrooke", cosup: "Prof. Armelle Brun and Prof. Shengrui Wang", date: "2022 - 2024 (completed)", topic: "Dependency Modeling in Co-Evolving Time Series." }
-  - level: "Master’s Level"
-    groups:
-      - label: "Research Master’s"
-        students:
-          - { name: "Loïc Franklin Kengni Pokam", where: "UQO", date: "Since 2026", topic: "Modeling Temporal Dynamics and Survival Analysis in Evolving Graphs." }
-          - { name: "Constance Lambert-Tremblay", where: "UQO", date: "Since 2026", topic: "Explainable Semantic Matching of Heterogeneous Multilingual Indicators: A Neuro-Symbolic Approach." }
-          - { name: "Ibrahima Diaby Sory", where: "UQO", date: "Since 2026", topic: "Spatio-Temporal Modeling of the Health Context for Optimizing Resource Allocation." }
-          - { name: "Ahmed Fahmy Mohamed Fahmy", where: "UQAM", cosup: "Prof. Mohamed Bouguessa", date: "2022 - 2024 (completed)", topic: "Tracking User Sentiment Changes on Social Networks." }
-          - { name: "Florian Philippe", where: "Université Laval", cosup: "Prof. Thierry Badard", date: "2021 - 2022 (completed)", topic: "Geospatial Methods and Contextual Graph Enrichment in Insurance." }
-      - label: "Professional Master’s"
-        students:
-          - { name: "Sacko Sekou", where: "UQO", date: "Since 2026", topic: "Knowledge Graph Modeling for Predictive Analysis of Events in Soccer." }
-          - { name: "Mohamed Menasria", where: "UQO", date: "Since 2026", topic: "Identifying Logical Rules from Knowledge Graphs for Forecasting Co-Evolving Time Series." }
-          - { name: "Sarra Yasmine Bali", where: "UQO", date: "Since 2026", topic: "Forecasting Appeals Intake." }
-          - { name: "Balde Chaikou", where: "UQO", date: "Since 2026", topic: "A Graph-Based Approach to Predicting the Structure of Biomedical Ontologies." }
-          - { name: "Yvana Cyllia Dongfack Chewo", where: "UQO", date: "Since 2026", topic: "Leveraging the Proofs of Concept from the 2025 Hackathon." }
-          - { name: "Missier Elman Vicinth", where: "UQO", date: "Since 2025", topic: "Modeling the Evolution of Substructures in Dynamic Attributed Graphs." }
-          - { name: "Willy Herman Talabong Temgoua", where: "Polytechnique Montréal", cosup: "Prof. Tarek Ould-Bachir", date: "2025 (completed)", topic: "Graph-Based Contextual Modeling of Security Logs." }
-          - { name: "Djamila Benchikh", where: "UQO", cosup: "Prof. Mohand Said Allili", date: "2025 (completed)", topic: "Detecting Disinformation on Social Networks with Contextual Graphs." }
-          - { name: "Kabem Abdoul Charif Sankara", where: "UQO", date: "2025 (completed)", topic: "A Hospital IT Data Warehouse and Performance Analysis." }
-          - { name: "Ousmane Dieye", where: "UQO", date: "2024 - 2025 (completed)", topic: "Behavioral Analysis and Data Integration at Loto-Québec." }
-      - label: "Graduate Diploma (DESS)"
-        students:
-          - { name: "Zineddine Makhlouf", where: "UQO", cosup: "Prof. Nadia Baaziz", date: "Since 2025", topic: "Knowledge Graph Modeling of Textures for Content-Based Image Retrieval." }
-          - { name: "Fatou Diouf", where: "UQO", date: "Since 2025", topic: "A Social and Media Data Warehouse for Sentiment Analysis of Sports Activities." }
-          - { name: "Yaya Abdoul Sangare", where: "UQO", date: "Since 2025", topic: "From Collection to Prediction: An Analytics Pipeline for Soccer Performance." }
-          - { name: "Lassana Soumaré", where: "UQO", date: "2025 - 2026 (completed)", topic: "A Graph-Based Approach to Network Intrusion Detection." }
-          - { name: "Soukeynatou Samb Diop", where: "UQO", date: "2025 (completed)", topic: "Context Modeling for Selecting Autoregressive Models in Co-Evolving Time Series." }
-  - level: "Undergraduate Level"
-    students:
-      - { name: "Megane Tresor Tambat", where: "UQO", date: "Since May 2026", topic: "From Support Vectors to Frontier Nodes: A Margin Perspective on Node Classification." }
+# Student supervision is read from _data/students.yml (shared with the website).
 
 # Funding is read from _data/funding.yml (shared with the website).
 
@@ -134,7 +97,7 @@ research:
     bullets:
       - { lead: "Reinforcement learning-assisted sampling for time series clustering:", text: "defining a model that automatically selects a representative subset of time series for clustering through a penalty/reward process rather than random selection." }
   - place: "Université Laval, Quebec"
-    date: "January 2021 - December 2023"
+    date: "January 2021 - May 2024"
     role: "Postdoctoral Fellowship in Machine Learning"
     supervisor: "Supervisor: Prof. Pascal Germain · Co-supervisor: Prof. Jacques Corbeil"
     area: "Research area: deep learning based on graph structure representation."
@@ -143,13 +106,7 @@ research:
       - { lead: "Survival analysis for risk modeling (deep learning approach):", text: "developing a nonlinear deep approach to uncover relationships between risk factors and optimize the prediction of event occurrence risk." }
       - { lead: "Predicting the degeneration of graph substructures in evolving graphs:", text: "a model capable of tracking the evolution of graph substructures and predicting their eventual disappearance." }
 
-service:
-  - "Associate Editor, <em>Neurocomputing</em> journal (Elsevier)."
-  - "Organizing Committee Member, ASONAM 2026 conference."
-  - "Review Committee Member, Fonds de recherche du Québec (FRQ)."
-  - "Reviewer (peer review) for international conferences and journals in machine learning and data mining."
-  - "Community partnership (NGO): SOCODEVI, through Mitacs programs."
-  - "Industry partnership with Hulotech through Mitacs programs."
+# Service is read from _data/profile.yml (verified entries only).
 
 industry:
   - company: "Intact Insurance"

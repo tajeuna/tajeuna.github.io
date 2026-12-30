@@ -1,29 +1,42 @@
 # Research funding, grouped by agency. Rendered by _includes/funding.html
 # on the Funding page and the CV page. Amounts are numbers (CAD) so totals
 # are computed automatically.
+#
+# status:  awarded | submitted | unverified (owner to confirm)
+# role:    Principal Investigator | Co-Investigator (keep PI and Co-I values separate)
+# amount:  documented total project value (CAD); owner share may differ
+# verified: true once confirmed against the award notice. Public totals must be
+#           computed from awarded + verified entries only.
 
 - agency: "NSERC"
   name: "Natural Sciences and Engineering Research Council of Canada"
+  url: "https://www.nserc-crsng.gc.ca/"
   programs:
     - program: "Discovery Grant"
       grants:
-        - { role: "Principal Investigator", period: "2025–2030", amount: 192500,
+        - { role: "Principal Investigator", period: "2025–2030", amount: 192500, status: awarded, verified: true,
+            themes: [structural-learning, temporal-learning],
             project: "Context modeling and the analysis of dynamic complex systems through graph structures, temporal models, and survival analysis." }
 
 - agency: "Mitacs"
   name: "Mitacs research and training programs"
+  url: "https://www.mitacs.ca/"
   programs:
     - program: "Accelerate"
       grants:
-        - { role: "Principal Investigator", period: "Fall 2026", amount: 105000, units: 7, partner: "Hulotech",
+        - { role: "Principal Investigator", period: "Fall 2026", amount: 105000, status: awarded, verified: true, units: 7, partner: "Hulotech",
+            themes: [explainable-graph-intelligence],
             project: "Cognitive passport modeling in education." }
-        - { role: "Principal Investigator", period: "Fall 2026", amount: 90000, units: 6, partner: "SOCODEVI",
+        - { role: "Principal Investigator", period: "Fall 2026", amount: 90000, status: awarded, verified: true, units: 6, partner: "SOCODEVI",
+            themes: [explainable-graph-intelligence],
             project: "Neuro-symbolic learning for semantic matching, applied to international development." }
     - program: "Globalink Research Internship"
       grants:
-        - { role: "Principal Investigator", period: "May–Aug. 2026", amount: 6000,
+        - { role: "Principal Investigator", period: "May–Aug. 2026", amount: 6000, status: awarded, verified: true,
+            themes: [temporal-learning, sports],
             project: "Modeling the sports context for event prediction." }
-        - { role: "Principal Investigator", period: "Feb.–Jul. 2027", amount: 6000,
+        - { role: "Principal Investigator", period: "Feb.–Jul. 2027", amount: 6000, status: awarded, verified: true,
+            themes: [explainable-graph-intelligence, temporal-learning],
             project: "Complex system modeling using GraphRAG, with an application to co-evolving time series." }
 
 - agency: "IMC²"
@@ -31,5 +44,6 @@
   programs:
     - program: "Call for Projects"
       grants:
-        - { role: "Co-Investigator", period: "2026–2027", amount: 72000, tag: "Cybersecurity",
+        - { role: "Co-Investigator", period: "2026–2027", amount: 72000, status: awarded, verified: true, tag: "Cybersecurity",
+            themes: [structural-learning, cybersecurity],
             project: "Graph models for differentially private data analysis and the protection of information systems." }

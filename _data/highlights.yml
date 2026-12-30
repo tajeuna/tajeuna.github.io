@@ -1,0 +1,22 @@
+# Recent research highlights (homepage). Dated, verifiable achievements only:
+# owner-confirmed roles/awards, or publications with a DOI. Newest first.
+# date: display text; sort_key: YYYY-MM for ordering.
+
+- { sort_key: "2026-05", date: "May 2026", kind: Appointment,
+    text: "Appointed Director of the Computer Science Program at the Université du Québec en Outaouais.",
+    link: "/cv/" }
+- { sort_key: "2026-04", date: "2026", kind: Funding,
+    text: "Two Mitacs Accelerate projects awarded as Principal Investigator, with industry partner Hulotech (cognitive passport modeling in education) and NGO partner SOCODEVI (neuro-symbolic semantic matching).",
+    link: "/projects/" }
+- { sort_key: "2026-03", date: "2026", kind: Funding,
+    text: "Co-Investigator on an IMC² project on graph models for differentially private data analysis and the protection of information systems.",
+    link: "/projects/" }
+- { sort_key: "2026-02", date: "2026", kind: Publication,
+    text: "Article in IEEE Access on sports betting as a financial asset: risk, investment potential and future perspectives.",
+    link: "https://doi.org/10.1109/ACCESS.2026.3669489" }
+- { sort_key: "2025-10", date: "2025", kind: Publication,
+    text: "Two cybersecurity papers in Springer LNCS: early cyberattack prediction from causal graphs of network traffic (FPS 2025) and GAN-based adversarial ensembles for IoT intrusion detection (CRiSIS 2025).",
+    link: "/research/#cybersecurity" }
+- { sort_key: "2025-04", date: "2025", kind: Funding,
+    text: "NSERC Discovery Grant awarded as Principal Investigator (2025–2030) for a research program on context modeling of dynamic complex systems.",
+    link: "/projects/" }

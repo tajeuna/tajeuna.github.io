@@ -1,0 +1,42 @@
+# Teaching record — single source for the Teaching page and the CV.
+# level: undergraduate | graduate | continuing-education | workshop
+# role:  instructor | teaching-assistant
+# kind:  taught (delivered) | developed (course created/redesigned by the owner)
+
+as_of: 2026-12-30
+
+# Owner-approved evidence (2026-12-30)
+evaluations:
+  - { course: "INF4163", title: "Database Techniques", term: "Fall 2024", score: "5.17", scale: "6", comparison: "5.16",
+      comparison_label: "average across all courses offered by the Computer Science module that term",
+      note: "Commended by the Conseil de module de l'informatique (February 2025)" }
+
+institutions:
+  - institution: "Université du Québec en Outaouais (UQO)"
+    period: "Fall 2024 – present"
+    courses:
+      - { code: "INF4163", title: "Database Techniques", level: undergraduate, role: instructor, terms: ["Fall 2024"], verified: true }
+      - { code: "INF5173", title: "Data Mining and Data Warehousing", level: graduate, role: instructor, verified: true }
+      - { code: "INF1473", title: "Data Warehousing and Data Exploration", level: undergraduate, role: instructor, verified: true }
+      - { code: "INF6243", title: "Learning Techniques", level: graduate, role: instructor, verified: true }
+      - { code: "INF6253", title: "Semantic Web", level: graduate, role: instructor, kind: developed, note: "Redesigned to emphasize knowledge graphs, ontology engineering and linked data", verified: true }
+      - { code: "INF6423", title: "Workshop in Cybersecurity and System Reliability", level: graduate, role: instructor, verified: true }
+      - { code: "INF6083", title: "Special Topics: Recommender Systems", level: graduate, role: instructor, kind: developed, note: "A new graduate course I created, covering collaborative filtering, content-based methods and hybrid architectures", verified: true }
+
+  - institution: "McGill University, School of Continuing Studies"
+    courses:
+      - { code: "YCNG 235", title: "Recommender Systems", level: continuing-education, role: instructor, terms: ["Summer 2023", "Summer 2024"], verified: true }
+      - { code: "CCS2-505", title: "Programming for Data Science", level: continuing-education, role: instructor, terms: ["Fall 2022"], verified: true }
+
+  - institution: "Université de Sherbrooke"
+    courses:
+      - { code: "IFT-599/799", title: "Data Science", level: graduate, role: instructor, terms: ["Fall 2022", "Fall 2023"], verified: true }
+      - { code: "IFT-187", title: "Introduction to Relational Databases", level: undergraduate, role: teaching-assistant, terms: ["Fall 2015", "Fall 2016"], verified: true }
+      - { code: "IFT-436", title: "Algorithms and Data Structures", level: undergraduate, role: teaching-assistant, terms: ["Fall 2015"], verified: true }
+      - { code: "IFT-501", title: "Information Retrieval and Data Mining", level: undergraduate, role: teaching-assistant, terms: ["Fall 2014"], verified: true }
+
+  - institution: "IVADO — Institute for Data Valorization"
+    courses:
+      - { code: "", title: "100 Days Data.Trek: graph representation with R; Python programming for machine learning", level: workshop, role: instructor, terms: ["Winter 2022"], verified: true }
+
+teaching_languages: ["French", "English"]

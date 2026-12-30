@@ -1,507 +1,364 @@
 ---
 layout: default
 ---
+{%- assign P = site.data.profile -%}
+{%- assign R = P.research -%}
+{%- assign current_students = site.data.students.students | where: "status", "current" -%}
+{%- assign published = site.data.publications | where: "status", "published" -%}
+{%- assign preprints = site.data.publications | where: "status", "preprint" -%}
+{%- assign accepted = site.data.publications | where: "status", "accepted" -%}
+{%- capture as_of -%}{{ site.data.students.as_of | date: "%B %Y" }}{%- endcapture -%}
 
-<!-- ── HERO ──────────────────────────────────────────────── -->
-<section class="hero">
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section class="hero" aria-labelledby="hero-name">
   <div class="hero-inner">
     <div class="hero-content">
-      <span class="hero-eyebrow">Professor of Computer Science</span>
-      <h1 class="hero-name">Etienne<br>Tajeuna</h1>
-      <p class="hero-tagline">
-        Designing machine learning methods for<br>
-        <em>complex time-evolving systems</em>
+      <h1 class="hero-name" id="hero-name">{{ P.identity.preferred_name }}<span class="hero-cred">, {{ P.identity.credentials }}</span></h1>
+      <p class="hero-role">
+        {%- for a in P.current_appointments %}{% if a.verified and a.institution contains 'Outaouais' %}
+        <span>{{ a.title }}</span>
+        {%- endif %}{% endfor %}
       </p>
-      <div class="hero-keywords" aria-label="Research areas">
-        <span>Graph Representation Learning</span>
-        <span>Co-evolving Time Series</span>
-        <span>Survival Analysis</span>
-        <span>Knowledge Graphs</span>
-        <span>ML for Cybersecurity</span>
-      </div>
-      <div class="hero-affil">
-        <span class="dot"></span>
-        <span>Université du Québec en Outaouais · Director, Computer Science Program</span>
-      </div>
+      <p class="hero-affil"><span class="dot" aria-hidden="true"></span>Université du Québec en Outaouais (UQO) · Gatineau, Canada</p>
+      <p class="hero-statement">{{ R.statement }}</p>
       <div class="hero-cta">
         <a href="{{ '/research/' | relative_url }}" class="btn-primary">Research</a>
-        <a href="{{ '/publications/' | relative_url }}" class="btn-ghost">Publications</a>
-        <a href="{{ '/contact/' | relative_url }}" class="btn-ghost">Contact</a>
+        <a href="{{ '/publications/#selected' | relative_url }}" class="btn-ghost">Selected publications</a>
+        <a href="{{ '/assets/cv/Etienne_Tajeuna_CV.pdf' | relative_url }}" class="btn-ghost" download>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download CV <span class="visually-hidden">(PDF)</span>
+        </a>
       </div>
-      <p class="visit-count" id="visit-count" hidden aria-live="polite">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="vc-num" id="vc-num">0</span> visits
-      </p>
     </div>
     <figure class="hero-photo">
-      <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Portrait of Étienne Tajeuna" width="480" height="640" />
+      <img src="{{ P.portrait.path | relative_url }}"
+           srcset="{{ P.portrait.path | relative_url }} 480w, {{ '/assets/img/profile@2x.jpg' | relative_url }} 960w"
+           sizes="(max-width: 860px) 220px, 340px"
+           alt="{{ P.portrait.alt }}" width="480" height="640" fetchpriority="high" />
     </figure>
   </div>
 </section>
 
-<!-- ── HIGHLIGHTS ─────────────────────────────────────────── -->
-<section class="highlights">
-  <div class="hl-inner">
-    <div class="hl-grid">
-
-      <a href="{{ '/research/' | relative_url }}" class="hl-card">
-        <div class="hl-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><line x1="7" y1="11.5" x2="17" y2="7"/><line x1="7" y1="12.5" x2="17" y2="17"/></svg>
-        </div>
-        <h3>Graph Learning</h3>
-        <p>Learning on dynamic and relational data: tracking communities and substructures and predicting how graphs evolve.</p>
-        <span class="hl-arrow">→</span>
+<!-- ── EVIDENCE STRIP ───────────────────────────────────── -->
+<section class="evidence" aria-label="Key facts">
+  <ul class="evidence-inner">
+    <li>
+      <a href="{{ '/projects/' | relative_url }}">
+        <span class="ev-k">NSERC Discovery Grant</span>
+        <span class="ev-v">Principal Investigator</span>
+        <span class="ev-d">2025–2030</span>
       </a>
-
-      <a href="{{ '/research/' | relative_url }}" class="hl-card">
-        <div class="hl-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2 12 6 4 10 14 14 8 18 16 22 10"/></svg>
-        </div>
-        <h3>Co-evolving Time Series</h3>
-        <p>Modeling dependencies, regime shifts, and influence relationships among multiple time series.</p>
-        <span class="hl-arrow">→</span>
+    </li>
+    <li>
+      <a href="{{ '/students/' | relative_url }}">
+        <span class="ev-k"><span class="ev-num">{{ current_students.size }}</span> current students</span>
+        <span class="ev-v">Doctoral, master's, DESS and undergraduate</span>
+        <span class="ev-d">As of {{ as_of }}</span>
       </a>
-
-      <a href="{{ '/research/' | relative_url }}" class="hl-card">
-        <div class="hl-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
-        <h3>Survival Analysis</h3>
-        <p>Time-to-event and multi-state models for predicting events in dynamic environments.</p>
-        <span class="hl-arrow">→</span>
+    </li>
+    <li>
+      <a href="{{ '/publications/' | relative_url }}">
+        <span class="ev-k"><span class="ev-num">{{ published.size }}</span> published papers</span>
+        <span class="ev-v">Journals and conference proceedings, plus {{ accepted.size }} accepted and {{ preprints.size }} preprints</span>
+        <span class="ev-d">As of {{ as_of }}</span>
       </a>
+    </li>
+  </ul>
+</section>
 
-      <a href="{{ '/research/' | relative_url }}" class="hl-card">
-        <div class="hl-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3>Knowledge Graphs</h3>
-        <p>Logical rule extraction and knowledge-graph modeling for interpretable prediction.</p>
-        <span class="hl-arrow">→</span>
+<!-- ── RESEARCH ARCHITECTURE ────────────────────────────── -->
+<section class="block" aria-labelledby="research-hd">
+  <div class="block-inner">
+    <p class="kicker">Research program</p>
+    <h2 id="research-hd" class="block-title">{{ R.program_title }}</h2>
+
+    <div class="pillars">
+      <div class="pillar-hub" aria-hidden="true">
+        <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+          <path d="M300 4 V24 M100 56 V36 Q100 24 112 24 H488 Q500 24 500 36 V56 M300 24 V56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="300" cy="4" r="4" fill="currentColor"/>
+        </svg>
+      </div>
+      {%- for pl in R.pillars %}
+      <a class="pillar" href="{{ '/research/' | relative_url }}#{{ pl.id }}">
+        <span class="pillar-icon" aria-hidden="true">
+          {%- case pl.id -%}
+          {%- when "structural-learning" -%}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="12" r="1.6"/><path d="M7 12h3.4M13.4 11l4-4.6M13.4 13l4 4.6"/></svg>
+          {%- when "temporal-learning" -%}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2 16 6 9 10 13 14 6 18 11 22 8"/><polyline points="2 20 7 17 12 19 17 15 22 17" opacity=".55"/></svg>
+          {%- else -%}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+          {%- endcase -%}
+        </span>
+        <h3>{{ pl.name }}</h3>
+        <ul>
+          {%- for t in pl.topics %}<li>{{ t }}</li>{% endfor -%}
+        </ul>
+        <span class="pillar-more">Explore <span aria-hidden="true">→</span></span>
       </a>
+      {%- endfor %}
+    </div>
 
+    <div class="apps">
+      <p class="apps-label">Cross-cutting applications</p>
+      <div class="apps-grid">
+        <a class="app-feature" href="{{ '/research/#cybersecurity' | relative_url }}">
+          <span class="app-feature-k">Cybersecurity</span>
+          <span class="app-feature-t">Intrusion detection, early cyberattack prediction from network traffic, security log analytics and privacy-preserving data analysis.</span>
+          <span class="app-feature-m">FPS 2025 · CRiSIS 2025 · IMC² project (Co-I) · INF6423</span>
+        </a>
+        <ul class="apps-list">
+          {%- for d in R.application_domains %}{% unless d == "Cybersecurity" %}<li>{{ d }}</li>{% endunless %}{% endfor -%}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── CYBERSECURITY ──────────────────────────────────────── -->
-<section class="cyber">
-  <div class="cyber-inner">
-    <div class="cyber-text">
-      <p class="cyber-eyebrow">Machine Learning for Cybersecurity</p>
-      <h2>Anticipating attacks with graphs and temporal models</h2>
-      <p>I apply data science and machine learning to the security of networks and information systems: intrusion detection, early cyberattack prediction from network traffic, security log analytics, and privacy-preserving data analysis.</p>
-      <a href="{{ '/research/#cybersecurity' | relative_url }}" class="cyber-link">Cybersecurity research →</a>
+<!-- ── SELECTED PUBLICATIONS ────────────────────────────── -->
+<section class="block block-alt" id="selected-publications" aria-labelledby="pubs-hd">
+  <div class="block-inner">
+    <div class="block-hd">
+      <div>
+        <p class="kicker">Scholarly work</p>
+        <h2 id="pubs-hd" class="block-title">Selected publications</h2>
+      </div>
+      <a class="block-link" href="{{ '/publications/' | relative_url }}">Full list of publications <span aria-hidden="true">→</span></a>
     </div>
-    <ul class="cyber-facts">
-      <li><span class="cf-k">Publications</span><span class="cf-v">FPS 2025 · CRiSIS 2025 (LNCS)</span></li>
-      <li><span class="cf-k">Funding</span><span class="cf-v">IMC² project on information-system protection, Co-Investigator</span></li>
-      <li><span class="cf-k">Teaching</span><span class="cf-v">INF6423 Workshop in Cybersecurity and System Reliability</span></li>
-      <li><span class="cf-k">Supervision</span><span class="cf-v">Intrusion detection and security-log modeling theses</span></li>
-    </ul>
+    {% include selected-pubs.html %}
   </div>
 </section>
 
-<!-- ── SELECTED APPLICATIONS ──────────────────────────────── -->
-<section class="apps-strip">
-  <div class="apps-inner">
-    <p class="apps-label">Application domains</p>
-    <div class="apps-list">
-      <span>Social Media</span>
-      <span class="sep">·</span>
-      <span>Cybersecurity</span>
-      <span class="sep">·</span>
-      <span>Energy &amp; Finance</span>
-      <span class="sep">·</span>
-      <span>Health</span>
-      <span class="sep">·</span>
-      <span>Education</span>
-      <span class="sep">·</span>
-      <span>Sports Analytics</span>
+<!-- ── HIGHLIGHTS + FUNDING ─────────────────────────────── -->
+<section class="block" aria-label="Recent highlights and funding">
+  <div class="block-inner two-col">
+    <div>
+      <p class="kicker">News</p>
+      <h2 class="block-title">Recent highlights</h2>
+      <ul class="news">
+        {%- assign hl = site.data.highlights | sort: "sort_key" | reverse -%}
+        {%- for h in hl %}
+        <li>
+          <span class="news-date">{{ h.date }}</span>
+          <span class="news-kind">{{ h.kind }}</span>
+          <p>{% if h.link %}<a href="{% if h.link contains '://' %}{{ h.link }}{% else %}{{ h.link | relative_url }}{% endif %}">{{ h.text }}</a>{% else %}{{ h.text }}{% endif %}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Support</p>
+      <h2 class="block-title">Funding &amp; partnerships</h2>
+      <ul class="funders">
+        {%- for a in site.data.funding %}
+        <li>
+          <span class="funder-name">{{ a.agency }}</span>
+          <span class="funder-prog">
+            {%- for pr in a.programs %}{{ pr.program }}{% unless forloop.last %} · {% endunless %}{% endfor -%}
+          </span>
+          <span class="funder-role">
+            {%- assign roles = "" -%}
+            {%- for pr in a.programs %}{% for g in pr.grants %}{% unless roles contains g.role %}{% assign roles = roles | append: g.role | append: "|" %}{% endunless %}{% endfor %}{% endfor -%}
+            {{ roles | split: "|" | join: " · " }}
+          </span>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="partners"><span>Partners</span> Hulotech (industry) · SOCODEVI (NGO), through Mitacs Accelerate</p>
+      <a class="block-link" href="{{ '/projects/' | relative_url }}">Projects and amounts <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
 {{ content }}
 
-<script>
-/* Home-page visit counter (abacus.jasoncameron.dev, free, no account).
-   Counts one visit per browser session, then refreshes every minute so the
-   number climbs as other people visit. Hidden if the service is unreachable. */
-(function () {
-  var API = 'https://abacus.jasoncameron.dev';
-  var KEY = 'tajeuna-github-io/home-visits';
-  var box = document.getElementById('visit-count');
-  var num = document.getElementById('vc-num');
-  if (!box || !num || !window.fetch) return;
-  var shown = 0, fmt = new Intl.NumberFormat('en-US');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function animateTo(target) {
-    var from = shown, start = null, dur = reduce ? 0 : Math.min(1400, 300 + (target - from) * 40);
-    shown = target;
-    if (!dur || target <= from) { num.textContent = fmt.format(target); return; }
-    function step(ts) {
-      if (start === null) start = ts;
-      var k = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - k, 3);
-      num.textContent = fmt.format(Math.round(from + (target - from) * e));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function load(path) {
-    return fetch(API + path + KEY).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d && typeof d.value === 'number') { box.hidden = false; animateTo(d.value); }
-      }).catch(function () {});
-  }
-
-  var counted = false;
-  try { counted = sessionStorage.getItem('vc-counted') === '1'; } catch (e) {}
-  load(counted ? '/get/' : '/hit/').then(function () {
-    try { sessionStorage.setItem('vc-counted', '1'); } catch (e) {}
-  });
-  setInterval(function () { if (!document.hidden) load('/get/'); }, 60000);
-})();
-</script>
-
 <style>
 /* ── HERO ───────────────────────────────── */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(37,99,235,.10) 0%, transparent 70%),
-              radial-gradient(ellipse 50% 80% at 20% 80%, rgba(14,165,233,.08) 0%, transparent 60%);
+.hero { position: relative; }
+.hero::before {               /* soft glow that fades out instead of ending in an edge */
+  content: ''; position: absolute; inset: 0 0 -12rem; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 75% 40%, rgba(37,99,235,.09) 0%, transparent 70%),
+              radial-gradient(ellipse 45% 50% at 12% 70%, rgba(15,118,110,.06) 0%, transparent 70%);
 }
-
-
 .hero-inner {
-  position: relative;
-  z-index: 2;
   max-width: var(--max-w);
-  width: 100%;
   margin: 0 auto;
-  padding: calc(var(--nav-h) + 3rem) var(--px) 5rem;
-}
-
-.hero-inner {
-  display: flex;
+  padding: calc(var(--nav-h) + clamp(2.5rem, 7vh, 5rem)) var(--px) clamp(2.5rem, 6vh, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
 }
-
-.hero-content {
-  max-width: 680px;
-  flex: 1 1 auto;
-}
-
-.hero-photo {
-  flex: 0 0 auto;
-  width: clamp(220px, 26vw, 320px);
-  margin: 0;
-  animation: fadeUp .7s .2s ease both;
-}
-.hero-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--border2);
-  box-shadow: 0 24px 64px rgba(15,23,42,.14), 0 0 0 6px var(--accent-dim);
-}
-
-.hero-eyebrow {
-  display: inline-block;
-  font-size: .72rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.5rem;
-  animation: fadeUp .5s ease both;
-}
-
 .hero-name {
   font-family: var(--serif);
-  font-size: clamp(4rem, 10vw, 8rem);
-  font-weight: 300;
-  line-height: .95;
-  letter-spacing: -.02em;
-  color: var(--heading);
-  margin-bottom: 2rem;
-  animation: fadeUp .6s .08s ease both;
-}
-
-.hero-tagline {
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-  font-weight: 300;
-  color: var(--text-dim);
-  line-height: 1.5;
-  margin-bottom: 2rem;
-  animation: fadeUp .6s .16s ease both;
-}
-.hero-tagline em {
-  font-style: italic;
-  color: var(--text);
-}
-
-.hero-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-bottom: 2rem;
-  animation: fadeUp .6s .22s ease both;
-}
-.hero-keywords span {
-  font-size: .72rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: .3em 1em;
-  background: rgba(255,255,255,.7);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  color: var(--text-muted);
-}
-
-.hero-affil {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 2.5rem;
-  font-size: .82rem;
-  color: var(--text-muted);
-  letter-spacing: .03em;
-  animation: fadeUp .6s .28s ease both;
-}
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  animation: fadeUp .6s .34s ease both;
-}
-
-.visit-count {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  margin-top: 1.5rem;
-  font-family: var(--mono);
-  font-size: .74rem;
-  letter-spacing: .04em;
-  color: var(--text-muted);
-}
-.visit-count[hidden] { display: none; }
-.vc-num { color: var(--accent2); font-variant-numeric: tabular-nums; }
-
-.btn-primary {
-  display: inline-block;
-  padding: .65em 1.75em;
-  background: var(--accent);
-  color: #fff;
-  font-size: .82rem;
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
   font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  border-radius: 3px;
-  transition: background .2s, transform .15s, box-shadow .2s;
-}
-.btn-primary:hover {
-  background: var(--accent2);
-  color: #fff;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px var(--accent-glow);
-}
-
-.btn-ghost {
-  display: inline-block;
-  padding: .65em 1.75em;
-  border: 1px solid var(--border2);
-  color: var(--text-dim);
-  font-size: .82rem;
-  font-weight: 400;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  border-radius: 3px;
-  transition: border-color .2s, color .2s;
-}
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-/* ── HIGHLIGHTS ─────────────────────────── */
-.highlights {
-  background: rgba(255,255,255,.55);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.hl-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 4.5rem var(--px);
-}
-
-.hl-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-
-.hl-card {
-  display: block;
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.75rem 1.5rem 2rem;
-  color: inherit;
-  transition: border-color .25s, transform .25s, box-shadow .25s;
-  overflow: hidden;
-}
-.hl-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity .3s;
-}
-.hl-card:hover {
-  border-color: var(--border2);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(15,23,42,.10);
-  color: inherit;
-}
-.hl-card:hover::before { opacity: 1; }
-
-.hl-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--accent-dim);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--heading);
   margin-bottom: 1.1rem;
+  animation: fadeUp .6s ease both;
 }
-.hl-card h3 {
-  font-family: var(--serif);
-  font-size: 1.18rem;
+.hero-cred { white-space: nowrap; font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+.hero-role {
+  display: flex; flex-direction: column; gap: .15rem;
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
   font-weight: 500;
+  color: var(--text);
+  margin-bottom: .6rem;
+  animation: fadeUp .6s .06s ease both;
+}
+.hero-affil {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .92rem; color: var(--text-dim);
+  margin-bottom: 1.6rem;
+  animation: fadeUp .6s .1s ease both;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.hero-statement {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.38;
   color: var(--heading);
-  margin-bottom: .55rem;
-  letter-spacing: .01em;
+  max-width: 34ch;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 2rem;
+  animation: fadeUp .6s .14s ease both;
 }
-.hl-card p {
-  font-size: .87rem;
-  color: var(--text-muted);
-  line-height: 1.65;
+.hero-cta { display: flex; flex-wrap: wrap; gap: .7rem; animation: fadeUp .6s .2s ease both; }
+.hero-photo { margin: 0; width: clamp(240px, 28vw, 340px); animation: fadeUp .7s .1s ease both; }
+.hero-photo img {
+  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  box-shadow: 0 24px 60px rgba(15,23,42,.16), 0 0 0 8px rgba(255,255,255,.7);
 }
-.hl-arrow {
-  position: absolute;
-  bottom: 1.25rem;
-  right: 1.5rem;
-  font-size: 1rem;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity .25s, transform .25s;
-}
-.hl-card:hover .hl-arrow { opacity: 1; transform: translateX(0); }
 
-/* ── APPS STRIP ─────────────────────────── */
-.apps-strip {
-  padding: 2rem var(--px);
+.btn-primary, .btn-ghost {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: .7em 1.5em;
+  font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  border-radius: 4px;
+  transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
 }
-.apps-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+.btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.btn-primary:hover { background: var(--accent2); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+.btn-ghost { border: 1px solid var(--border2); color: var(--text); background: rgba(255,255,255,.75); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent2); }
+
+/* ── EVIDENCE STRIP ─────────────────────── */
+.evidence { padding: 0 var(--px); }
+.evidence-inner {
+  list-style: none;
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(15,23,42,.06);
 }
-.apps-label {
-  font-size: .7rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  white-space: nowrap;
-  margin: 0;
+.evidence li + li { border-left: 1px solid var(--border); }
+.evidence a { display: flex; flex-direction: column; gap: .15rem; padding: 1.25rem 1.5rem; color: inherit; height: 100%; }
+.evidence a:hover { background: var(--surface2); color: inherit; }
+.ev-k { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--heading); line-height: 1.2; }
+.ev-num { color: var(--accent2); }
+.ev-v { font-size: .86rem; color: var(--text-dim); line-height: 1.45; }
+.ev-d { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-top: .2rem; }
+
+/* ── GENERIC BLOCKS ─────────────────────── */
+.block { padding: clamp(3rem, 7vw, 5rem) var(--px); }
+.block-alt { background: rgba(255,255,255,.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.block-inner { max-width: var(--max-w); margin: 0 auto; }
+.kicker { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: .4rem; }
+.block-title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15;
+  color: var(--heading); letter-spacing: -.01em; margin-bottom: 1.75rem;
 }
-.apps-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  font-size: .82rem;
-  color: var(--text-dim);
+.block-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.block-hd .block-title { margin-bottom: 0; }
+.block-link { font-size: .88rem; font-weight: 500; }
+
+/* ── PILLARS ────────────────────────────── */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; position: relative; }
+.pillar-hub { grid-column: 1 / -1; color: var(--border2); height: 34px; margin: -.5rem 0 -.25rem; }
+.pillar-hub svg { width: 100%; height: 100%; display: block; }
+.pillar {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.5rem 1.5rem 1.25rem;
+  color: inherit;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
 }
-.apps-list .sep { color: var(--border2); }
+.pillar:nth-of-type(2) { border-top-color: var(--teal); }
+.pillar:nth-of-type(3) { border-top-color: #4f46e5; }
+.pillar:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(15,23,42,.10); color: inherit; }
+.pillar-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-dim); color: var(--accent2); margin-bottom: 1rem;
+}
+.pillar h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; color: var(--heading); margin-bottom: .6rem; line-height: 1.2; }
+.pillar ul { list-style: none; display: grid; gap: .3rem; margin-bottom: 1rem; }
+.pillar li { font-size: .9rem; color: var(--text-dim); padding-left: 1rem; position: relative; line-height: 1.5; }
+.pillar li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--border2); }
+.pillar-more { margin-top: auto; font-size: .82rem; font-weight: 500; color: var(--accent2); }
+
+.apps { margin-top: 2rem; }
+.apps-label { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .75rem; }
+.apps-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+.app-feature {
+  display: flex; flex-direction: column; gap: .35rem;
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--teal);
+  border-radius: 8px; padding: 1.25rem 1.5rem; color: inherit;
+}
+.app-feature:hover { border-color: var(--border2); border-left-color: var(--teal); color: inherit; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+.app-feature-k { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--heading); }
+.app-feature-t { font-size: .92rem; color: var(--text-dim); line-height: 1.55; }
+.app-feature-m { font-size: .78rem; color: var(--text-muted); letter-spacing: .02em; }
+.apps-list { list-style: none; display: flex; flex-wrap: wrap; align-content: center; gap: .5rem; }
+.apps-list li {
+  font-size: .84rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: .35em 1em;
+}
+
+/* ── NEWS + FUNDERS ─────────────────────── */
+.two-col { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+.news { list-style: none; }
+.news li { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--border); }
+.news-date { font-family: var(--mono); font-size: .78rem; color: var(--text-muted); padding-top: .15rem; grid-row: span 2; }
+.news-kind { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+.news p { font-size: .92rem; line-height: 1.55; }
+.news p a { color: var(--text); }
+.news p a:hover { color: var(--accent2); }
+.funders { list-style: none; display: grid; gap: .75rem; margin-bottom: 1rem; }
+.funders li {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1.1rem;
+}
+.funder-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--heading); }
+.funder-prog { font-size: .88rem; color: var(--text); }
+.funder-role { font-size: .78rem; color: var(--text-muted); }
+.partners { font-size: .88rem; color: var(--text-dim); margin-bottom: .75rem; }
+.partners span { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-right: .4rem; }
 
 /* ── RESPONSIVE ─────────────────────────── */
-/* ── CYBERSECURITY BAND ─────────────────── */
-.cyber { padding: 1rem var(--px) 2rem; }
-.cyber-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 2rem 3rem;
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 2rem clamp(1.25rem, 3vw, 2.25rem);
+@media (max-width: 960px) {
+  .pillars { grid-template-columns: 1fr; }
+  .pillar-hub { display: none; }
+  .apps-grid, .two-col { grid-template-columns: 1fr; }
 }
-.cyber-eyebrow {
-  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent); font-weight: 500; margin-bottom: .5rem;
-}
-.cyber h2 {
-  font-family: var(--serif); font-weight: 400; font-size: 1.75rem;
-  line-height: 1.2; color: var(--heading); margin-bottom: .8rem;
-}
-.cyber-text p { font-size: .93rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1rem; }
-.cyber-link { font-size: .85rem; font-weight: 500; }
-.cyber-facts { list-style: none; display: grid; gap: .1rem; }
-.cyber-facts li {
-  display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem;
-  padding: .6rem 0; border-top: 1px solid var(--border); font-size: .86rem;
-}
-.cyber-facts li:first-child { border-top: 0; }
-.cf-k { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); padding-top: .15rem; }
-.cf-v { color: var(--text); line-height: 1.5; }
-@media (max-width: 760px) {
-  .cyber-inner { grid-template-columns: 1fr; }
-  .cyber-facts li { grid-template-columns: 1fr; gap: .1rem; }
-}
-
 @media (max-width: 860px) {
-  .hero-inner { flex-direction: column-reverse; align-items: flex-start; }
-  .hero-photo { width: min(220px, 60vw); }
+  .hero-inner { grid-template-columns: 1fr; gap: 1.75rem; padding-top: calc(var(--nav-h) + 2rem); }
+  .hero-photo { order: -1; width: min(220px, 58vw); }
+  .evidence-inner { grid-template-columns: 1fr; }
+  .evidence li + li { border-left: 0; border-top: 1px solid var(--border); }
 }
-
-@media (max-width: 600px) {
-  .hero-name { font-size: clamp(3rem, 15vw, 5rem); }
-  .hl-grid { grid-template-columns: 1fr; }
-  .hero-cta { flex-direction: column; align-items: flex-start; }
-  .apps-inner { flex-direction: column; align-items: flex-start; gap: .75rem; }
+@media (max-width: 480px) {
+  .hero-cta a { flex: 1 1 100%; justify-content: center; }
+  .news li { grid-template-columns: 1fr; }
+  .news-date { grid-row: auto; }
 }
 </style>

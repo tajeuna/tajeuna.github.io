@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if page.title and page.title != "Home" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}" />
+{% include seo.html %}
   <link rel="preconnect" href="https://fonts.googleapis.com" /> 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
@@ -27,8 +26,11 @@
       --accent-dim:    rgba(37,99,235,.08);
       --text:          #1e293b;
       --heading:       #0f172a;
-      --text-dim:      #475569;
-      --text-muted:    #64748b;
+      --text-dim:      #445266;
+      --text-muted:    #526071;
+      --teal:          #0f766e;
+      --teal-dim:      rgba(15,118,110,.09);
+      --teal-ink:      #0b5f58;   /* teal text on --teal-dim badges (5.9:1) */
       --blue:          #2563eb;
       --serif:         'Cormorant Garamond', Georgia, serif;
       --sans:          'DM Sans', system-ui, sans-serif;
@@ -66,10 +68,14 @@
       display: flex;
       align-items: center;
       padding: 0 var(--px);
+      border-bottom: 1px solid var(--border);
+    }
+    /* Blur lives on a pseudo-layer so the mobile menu panel is not affected by it. */
+    .nav::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
       background: rgba(238,242,246,.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
     }
 
     .nav-brand {
@@ -108,7 +114,46 @@
       transform-origin: left;
     }
     .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover::after,
+    .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+    .nav-links a[aria-current="page"] { color: var(--heading); }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      gap: .5rem;
+      background: none;
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      padding: .45rem .7rem;
+      font: inherit;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .nav-toggle-bars { width: 16px; height: 10px; position: relative; }
+    .nav-toggle-bars::before, .nav-toggle-bars::after, .nav-toggle-bars span {
+      content: ''; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .2s, opacity .2s;
+    }
+    .nav-toggle-bars::before { top: 0; }
+    .nav-toggle-bars span { top: 4.25px; }
+    .nav-toggle-bars::after { bottom: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(4.25px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-4.25px) rotate(-45deg); }
+
+    /* ── ACCESSIBILITY ──────────────────────────────────── */
+    .skip-link {
+      position: absolute; left: 1rem; top: -3rem; z-index: 300;
+      background: var(--heading); color: #fff; padding: .5rem 1rem; border-radius: 4px; font-size: .85rem;
+    }
+    .skip-link:focus { top: .75rem; color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
 
     /* ── PAGE SHELL ─────────────────────────────────────── */
     .page-wrap {
@@ -138,7 +183,7 @@
     .page-hd h1 {
       font-family: var(--serif);
       font-size: clamp(2.2rem,5vw,3.8rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.08;
       color: var(--heading);
       letter-spacing: -.01em;
@@ -156,7 +201,7 @@
     .prose h2 {
       font-family: var(--serif);
       font-size: 1.9rem;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--heading);
       margin: 3rem 0 1.1rem;
       padding-bottom: .6rem;
@@ -167,8 +212,8 @@
 
     .prose h3 {
       font-family: var(--serif);
-      font-size: 1.28rem;
-      font-weight: 500;
+      font-size: 1.32rem;
+      font-weight: 600;
       color: var(--accent2);
       margin: 2.2rem 0 .7rem;
       letter-spacing: .01em;
@@ -278,6 +323,7 @@
       margin-bottom: .6rem;
       letter-spacing: .01em;
     }
+    .prose .card h3 { margin-top: 0; }
     .card p {
       font-size: .87rem;
       color: var(--text-muted);
@@ -324,6 +370,20 @@
       font-style: italic;
       color: var(--text-dim);
     }
+    .pub-status {
+      display: inline-block; vertical-align: middle; margin-left: .35rem;
+      font-family: var(--sans); font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      padding: .1em .6em; border-radius: 999px;
+    }
+    .pub-status-acc { background: var(--teal-dim); color: var(--teal-ink); }
+    .pub-status-pre { background: rgba(79,70,229,.1); color: #4338ca; }
+    .pub-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
+    .prose .pub-jump a {
+      border: 1px solid var(--border2); border-radius: 999px; padding: .3em 1em;
+      font-size: .82rem; color: var(--text); background: var(--surface);
+    }
+    .prose .pub-jump a:hover { border-color: var(--accent); color: var(--accent2); }
+    .pub-jump .n { font-family: var(--mono); color: var(--accent2); margin-left: .3em; }
     .pub-tags {
       display: flex;
       flex-wrap: wrap;
@@ -340,6 +400,49 @@
       border-radius: 2px;
       color: var(--accent);
     }
+
+    /* ── SELECTED PUBLICATIONS ──────────────── */
+    .sel-pubs { list-style: none; display: grid; gap: 0; counter-reset: pub; }
+    .sel-pub { padding: 1.25rem 0 1.25rem 3rem; border-top: 1px solid var(--border); position: relative; counter-increment: pub; }
+    .sel-pub:last-child { border-bottom: 1px solid var(--border); }
+    .sel-pub::before {
+      content: counter(pub, decimal-leading-zero);
+      position: absolute; left: 0; top: 1.35rem;
+      font-family: var(--mono); font-size: .8rem; color: var(--accent);
+    }
+    .sel-venue { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: .25rem; }
+    .sel-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-bottom: .3rem; }
+    .sel-title a { color: var(--heading); }
+    .sel-title a:hover { color: var(--accent2); }
+    .sel-authors { font-size: .84rem; color: var(--text-muted); margin-bottom: .35rem; }
+    .sel-authors strong { color: var(--text); font-weight: 500; }
+    .sel-contrib { font-size: .93rem; color: var(--text-dim); line-height: 1.6; max-width: 75ch; }
+
+    .prose ol.sel-pubs { padding-left: 0; }
+    .prose .sel-pub { font-size: 1rem; color: var(--text); padding: 1.25rem 0 1.25rem 3rem; }
+    .prose .sel-pub p { margin: 0 0 .3rem; }
+    .prose .sel-title { margin: 0 0 .3rem; font-size: 1.25rem; color: var(--heading); }
+    .prose .sel-title a { border-bottom: 0; }
+    .prose .sel-venue { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); font-weight: 500; line-height: 1.5; }
+    .prose .sel-authors { font-size: .84rem; color: var(--text-muted); line-height: 1.5; }
+    .prose .sel-contrib { font-size: .93rem; color: var(--text-dim); line-height: 1.6; }
+    @media (max-width: 480px) {
+      .sel-pub, .prose .sel-pub { padding-left: 0; }
+      .sel-pub::before { position: static; display: block; margin-bottom: .25rem; }
+    }
+
+    /* ── STUDENTS / CV ───────────────────────────────────── */
+    .prose .stu-level { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; color: var(--heading); margin: 1.4rem 0 .4rem; }
+    .stu-n { font-family: var(--mono); font-size: .8rem; color: var(--accent2); margin-left: .25rem; }
+    .stu-date { font-family: var(--mono); font-size: .78rem; color: var(--text-muted); margin-left: .4rem; white-space: nowrap; }
+    .cv-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 0 0 1.5rem; }
+    .cv-summary > div { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
+    .prose .cv-summary p { margin: 0; font-size: .9rem; line-height: 1.55; }
+    .prose .cv-summary .k { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: .3rem; }
+    .cv-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 2rem; }
+    .prose .cv-nav a { border: 1px solid var(--border2); border-radius: 999px; padding: .25em .9em; font-size: .8rem; color: var(--text); background: var(--surface); }
+    .prose .cv-nav a:hover { border-color: var(--accent); color: var(--accent2); }
+    .cv-updated { font-size: .8rem !important; color: var(--text-muted) !important; }
 
     /* ── BADGE PILLS ────────────────────────────────────── */
     .pill-row {
@@ -485,6 +588,7 @@
       color: var(--accent2);
       font-size: .74rem;
     }
+    .fund-status { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; color: var(--teal); }
     .fund-amount {
       font-family: var(--mono);
       font-size: .88rem;
@@ -502,25 +606,28 @@
     /* ── FOOTER ─────────────────────────────────────────── */
     .footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem var(--px);
+      background: rgba(255,255,255,.6);
+      padding: 2.5rem var(--px) 1.5rem;
     }
     .footer-inner {
       max-width: var(--max-w);
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.5rem 3rem;
     }
-    .footer p { font-size: .8rem; color: var(--text-muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a {
-      font-size: .8rem;
-      letter-spacing: .05em;
-      color: var(--text-muted);
-    }
+    .footer p { font-size: .84rem; color: var(--text-dim); line-height: 1.6; }
+    .footer-name { font-family: var(--serif); font-size: 1.2rem !important; font-weight: 600; color: var(--heading) !important; }
+    .footer-hd { font-size: .7rem !important; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted) !important; margin-bottom: .5rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; max-width: 30rem; }
+    .footer-links a { font-size: .84rem; color: var(--text-dim); }
     .footer-links a:hover { color: var(--accent2); }
+    .footer-meta {
+      max-width: var(--max-w); margin: 2rem auto 0; padding-top: 1rem;
+      border-top: 1px solid var(--border); font-size: .76rem !important; color: var(--text-muted) !important;
+    }
 
     /* ── NETWORK BACKGROUND ───────────────────────────── */
     .net-bg {
@@ -530,8 +637,9 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: .55;
+      opacity: .4;
     }
+    .is-page .net-bg { opacity: .14; }
     main, .footer { position: relative; z-index: 1; }
 
     /* ── ANIMATIONS ─────────────────────────────────────── */
@@ -545,46 +653,90 @@
     }
 
     /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: #f8fafc;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 16px 32px rgba(15,23,42,.10);
+        padding: .5rem var(--px) 1rem;
+        max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: .85rem; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-links a::after { display: none; }
+      .nav-links a[aria-current="page"] { color: var(--accent2); font-weight: 500; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
     @media (max-width: 700px) {
-      :root { --nav-h: 104px; }
-      .nav { flex-wrap: wrap; align-content: center; row-gap: .5rem; }
-      .nav-links { width: 100%; flex-wrap: wrap; gap: .4rem 1rem; }
-      .nav-links a { font-size: .68rem; }
       .card-grid { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      .footer-links { justify-content: center; }
       .pub-item { grid-template-columns: 1fr; gap: .25rem; }
     }
   </style>
 </head>
-<body>
+{%- assign P = site.data.profile -%}
+<body class="{% if page.layout == 'home' %}is-home{% else %}is-page{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
   <canvas id="net-bg" class="net-bg" aria-hidden="true"></canvas>
 
-  <nav class="nav">
-    <a href="{{ '/' | relative_url }}" class="nav-brand">Étienne Tajeuna</a>
-    <div class="nav-links">
-      <a href="{{ '/research/' | relative_url }}">Research</a>
-      <a href="{{ '/publications/' | relative_url }}">Publications</a>
-      <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
-      <a href="{{ '/students/' | relative_url }}">Students</a>
-      <a href="{{ '/projects/' | relative_url }}">Funding</a>
-      <a href="{{ '/cv/' | relative_url }}">CV</a>
-      <a href="{{ '/contact/' | relative_url }}">Contact</a>
-    </div>
-  </nav>
+  <header class="nav">
+    <a href="{{ '/' | relative_url }}" class="nav-brand">{{ P.identity.short_name }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span></span> Menu
+    </button>
+    <nav id="nav-menu" class="nav-links" aria-label="Main">
+      {%- for item in site.data.navigation %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
 
-  <main>
+  <main id="main" tabindex="-1">
   {{ content }}
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <p>© {% assign y = 'now' | date: "%Y" %}{{ y }} Étienne Tajeuna &nbsp;·&nbsp; Université du Québec en Outaouais</p>
-      <div class="footer-links">
-        {% for link in site.minima.social_links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}</a>
-        {% endfor %}      </div>
+      <div class="footer-id">
+        <p class="footer-name">{{ P.identity.preferred_name }}, {{ P.identity.credentials }}</p>
+        {%- for a in P.current_appointments %}{% if a.verified and a.institution contains 'Outaouais' %}
+        <p>{{ a.title }}</p>
+        {%- endif %}{% endfor %}
+        <p>Université du Québec en Outaouais, Gatineau, Quebec, Canada</p>
+        <p><a href="mailto:{{ P.identity.email }}">{{ P.identity.email }}</a></p>
+      </div>
+      <div>
+        <p class="footer-hd">Academic profiles</p>
+        <nav class="footer-links" aria-label="Academic profiles">
+          {%- for pr in P.profiles %}{% assign v = pr[1] %}
+          {%- if v.verified and v.url != "" and v.show != false and pr[0] != "website" %}
+          <a href="{{ v.url }}" rel="noopener me">{{ v.label }}</a>
+          {%- endif %}{% endfor %}
+        </nav>
+      </div>
     </div>
+    <p class="footer-meta">© {{ 'now' | date: "%Y" }} {{ P.identity.preferred_name }} · Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
   </footer>
+  <script>
+  /* Mobile menu: toggle, close on Escape or after choosing a link. */
+  (function () {
+    var btn = document.querySelector('.nav-toggle'), menu = document.getElementById('nav-menu');
+    if (!btn || !menu) return;
+    function set(open) { btn.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  })();
+  </script>
   <script>
   /* Animated network background: clustered communities (each one internally
      connected), bridged to each other so the whole graph is connected, with

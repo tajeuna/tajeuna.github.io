@@ -88,6 +88,7 @@
 <header>
   <h1>{{ cv.name }}</h1>
   <div class="tag">{{ cv.tagline }}</div>
+  <div class="tag" style="font-size:8pt;opacity:.75">Last updated {{ updated }}</div>
   <div class="contacts">
     {% for c in cv.contacts %}<a href="{{ c.url }}">{{ icon(c.icon) }}{{ c.text }}</a>{% endfor %}
   </div>
@@ -228,7 +229,7 @@
     <h4>{{ label }}</h4>
     <ol class="pubs">
     {% for p in pubs if p.type == key %}
-      <li>{{ p.authors_html }}{% if p.authors_html %}, {% endif %}“{{ p.title }},” <em>{{ p.venue }}</em>, {{ p.year }}.{% if p.doi %} <a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% elif p.url %} <a href="{{ p.url }}">{{ p.link_label or p.url }}</a>{% endif %}</li>
+      <li>{{ p.authors_html }}{% if p.authors_html %}, {% endif %}“{{ p.title }},” <em>{{ p.venue }}</em>, {{ p.year }}{% if p.status == 'accepted' %} (accepted){% endif %}.{% if p.doi %} <a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% elif p.url %} <a href="{{ p.url }}">{{ p.link_label or p.url }}</a>{% endif %}</li>
     {% endfor %}
     </ol>
   {% endfor %}

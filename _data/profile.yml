@@ -1,0 +1,135 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Central PUBLIC academic profile: the single source of truth for identity,
+# appointments, research themes, service and external profiles.
+#   Companion data: publications.yml, funding.yml, students.yml, teaching.yml
+#
+# Rules
+# - Public facts only. No home address, personal phone/email, references,
+#   student evaluations, confidential proposals or unpublished submissions.
+# - `verified: true` only after the owner confirms the value against an
+#   authoritative record (official letter, NSERC notice, CCV, DOI, etc.).
+#   Templates must render only verified entries (or explicitly approved ones).
+# - Open questions live in the PRIVATE checklist (private/, git-ignored),
+#   never here.
+# ─────────────────────────────────────────────────────────────────────────────
+
+as_of: 2026-12-30            # date the data was last reviewed
+
+identity:
+  preferred_name: "Etienne Gael Tajeuna"   # owner-confirmed 2026-12-30 (no accents)
+  short_name: "Etienne Tajeuna"
+  citation_name: "E. Tajeuna"
+  name_variants:                           # for discoverability (SEO, profile matching)
+    - "Etienne Tajeuna"
+    - "Étienne Gael Tajeuna"
+    - "Etienne Gaël Tajeuna"
+    - "Étienne Tajeuna"
+    - "E. G. Tajeuna"
+    - "E. Tajeuna"
+  verified: true
+  credentials: "Ph.D."
+  email: "etiennegael.tajeuna@uqo.ca"      # institutional email only
+  languages: ["French", "English"]
+
+# Current appointments. `title` is the public wording; `rank` is the official
+# academic rank, left empty until confirmed by the owner.
+current_appointments:
+  - institution: "Université du Québec en Outaouais (UQO)"
+    unit: "Département d'informatique et d'ingénierie"
+    location: "Gatineau, Quebec, Canada"
+    title: "Assistant Professor of Computer Science"
+    rank: "Assistant Professor"            # owner-confirmed 2026-12-30 (professeur adjoint)
+    start: "2024"                          # June vs Fall 2024 still open
+    verified: true
+  - institution: "Université du Québec en Outaouais (UQO)"
+    title: "Director, Computer Science Program"   # owner-confirmed wording 2026-12-30
+    official_title_fr: "Directeur de module, Baccalauréat en informatique (campus de Gatineau)"  # per UQO program document
+    start: "2026-05"
+    verified: true
+  - institution: "Université du Québec à Montréal (UQAM)"
+    title: "Adjunct Professor"
+    start: "2024-04"
+    verified: false
+
+past_appointments:
+  - { institution: "Université Laval", title: "Postdoctoral Fellow in Machine Learning", start: "2021-01", end: "2024-05",
+      note: "Supervisors: Prof. Pascal Germain and Prof. Jacques Corbeil", verified: true }
+  - { institution: "McGill University, School of Continuing Studies", title: "Faculty Lecturer", start: "2022", end: "2024", verified: false }
+  - { institution: "Université de Sherbrooke", title: "Lecturer", start: "2022", end: "2023", verified: false }
+  - { institution: "Université de Sherbrooke", title: "Research Assistant", start: "2024-01", end: "2024-05",
+      note: "With Prof. Shengrui Wang and Prof. Djemel Ziou", verified: false }
+  - { institution: "IVADO", title: "Instructor, 100 Days Data.Trek", start: "2022-01", end: "2022-04", verified: false }
+
+industry_appointments:
+  - { organization: "Intact Insurance", title: "Applied Research Scientist", location: "Montreal", start: "2022", end: "2023", verified: false }
+  - { organization: "TouchTunes", title: "Senior Data Scientist", location: "Montreal", start: "2022", end: "2023", verified: false }
+  - { organization: "Ciena", title: "Data Scientist", location: "Ottawa", start: "2020-01", end: "2021-01", verified: true }
+  - { organization: "SAP", title: "Applied Research Scientist", location: "Montreal", start: "2016", end: "2018", verified: false }
+  - { organization: "Canada Research Chair in Applied Epistemology (Université de Sherbrooke)", title: "Data Engineer",
+      location: "Sherbrooke", start: "2016", end: "2017", verified: false }
+
+education:
+  - { degree: "Ph.D. in Computer Science", field: "Data Mining / Machine Learning", institution: "Université de Sherbrooke",
+      start: "2015", end: "2020",
+      thesis: "Survival Analysis Model for Predicting the Evolution of Dynamic Graphs: Applications to Social Networks and Co-evolving Time Series",
+      verified: true }   # matches official UQO profile (2020)
+  - { degree: "M.Sc. in Computer Science", field: "Data Mining / Machine Learning", institution: "Université de Sherbrooke",
+      start: "2013", end: "2015", thesis: "Tracking Communities in Dynamic Social Networks", verified: true }   # matches UQO profile (2015)
+  - { degree: "Master's in Computer Science (MIAGE)", field: "Computer Methods Applied to Business Management",
+      institution: "Université de Picardie Jules Verne, Amiens, France", start: "2012", end: "2013", verified: true }   # matches UQO profile (2013)
+  - { degree: "Bachelor's Degree (Licence) in Computer Science", institution: "University of Yaoundé I, Cameroon",
+      start: "2010", end: "2011", verified: false }
+
+# Research positioning (proposed in the improvement backlog; owner approval needed)
+research:
+  program_title: "Graph Intelligence for Dynamic Complex Systems"
+  statement: "Developing graph-based and explainable machine learning methods for modeling, understanding, and predicting complex dynamic systems."
+  approved: false
+  pillars:
+    - id: structural-learning
+      name: "Structural Learning"
+      topics: ["Dynamic graph representation learning", "Evolution of graph substructures", "Graph-native classification"]
+    - id: temporal-learning
+      name: "Temporal Learning"
+      topics: ["Co-evolving time series", "Contextual dependency modeling", "Regime shifts", "Survival analysis and event prediction"]
+    - id: explainable-graph-intelligence
+      name: "Explainable Graph Intelligence"
+      topics: ["Knowledge graphs", "Logical rule extraction", "Neuro-symbolic learning", "GraphRAG"]
+  application_domains: ["Cybersecurity", "Social media", "Energy and finance", "Health", "Education", "Sports analytics"]
+  keywords:   # as declared in the owner's NSERC CCV
+    - "Graph representation learning"
+    - "Context modeling"
+    - "In-context learning"
+    - "Social network analysis"
+    - "Co-evolving time series analysis"
+    - "Survival analysis"
+    - "Explainability and interpretability"
+    - "Geo-spatial event prediction"
+
+service:
+  - { role: "Associate Editor", body: "Neurocomputing (Elsevier)", type: editorial, start: "2025-12", verified: true, url: "https://www.sciencedirect.com/journal/neurocomputing" }
+  - { role: "Organizing Committee Member", body: "IEEE/ACM ASONAM 2026", type: conference, start: "2025-10", end: "2026-08", verified: true }
+  - { role: "Committee Member", body: "CRiSIS 2025 (Risks and Security of Internet and Systems)", type: conference, start: "2025-06", end: "2025-11", verified: true }
+  - { role: "Review Committee Member", body: "Fonds de recherche du Québec (FRQ)", type: funding-review, verified: true, url: "https://frq.gouv.qc.ca/" }
+  - { role: "Reviewer", body: "Learning on Graphs (LoG) 2025; ASONAM 2025", type: peer-review, verified: false }
+  - { role: "Master's thesis examiner", body: "Université Laval (Geomatics), 2022 and 2023", type: examination, verified: false }
+
+memberships:
+  - { body: "Multidisciplinary Institute for Cybersecurity and Cyber Resilience (IMC²)", role: "Researcher", start: "2025-09", verified: true }   # listed on official UQO profile
+  - { body: "LARIM laboratory, UQO", role: "Research collaborations", start: "2025", verified: false }
+
+# External academic profiles. `url: ""` = not yet provided/confirmed by owner.
+# Only verified links may be rendered or used in sameAs (structured data).
+profiles:
+  website:         { label: "Website", url: "https://tajeuna.github.io/", verified: true }
+  institutional:   { label: "UQO profile", url: "https://uqo.ca/profil/tajeet01", verified: true }  # owner-provided 2026-12-30
+  orcid:           { label: "ORCID", url: "https://orcid.org/0000-0002-0295-1446", verified: true }  # owner-confirmed 2026-12-30; record outdated (SAP 2016 only, 7 works) — update in Task 07
+  google_scholar:  { label: "Google Scholar", url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ", verified: true }  # live profile (verified uqo.ca email, linked from UQO page); zM9JvdMAAAAJ returned 404 on 2026-12-30
+  dblp:            { label: "DBLP", url: "https://dblp.org/pers/hd/t/Tajeuna:Etienne_Gael", verified: true }  # owner-confirmed 2026-12-30; replace with dblp.org/pid/… form when known; likely missing post-2023 papers
+  researchgate:    { label: "ResearchGate", url: "https://www.researchgate.net/profile/Etienne-Tajeuna-2", verified: true }  # owner-provided 2026-12-30
+  linkedin:        { label: "LinkedIn", url: "https://www.linkedin.com/in/tajeuna/", verified: true }  # owner-confirmed 2026-12-30
+  github:          { label: "GitHub", url: "https://github.com/tajeuna", verified: true, show: false }  # hidden until code is ready to share
+
+portrait:
+  path: "/assets/img/profile.jpg"
+  alt: "Portrait of Etienne Gael Tajeuna"

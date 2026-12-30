@@ -2,19 +2,65 @@
 layout: page
 title: Curriculum Vitae
 eyebrow: Academic Profile
-lead: Professor of Computer Science · Data Science and Machine Learning · ML for Cybersecurity · Université du Québec en Outaouais
+lead: Assistant Professor of Computer Science · Director, Computer Science Program · Université du Québec en Outaouais
 permalink: /cv/
+seo_title: "Curriculum Vitae"
+description: "Curriculum vitae of Etienne Gael Tajeuna, Ph.D.: appointments, education, funding, publications, supervision, teaching and service. PDF version available."
 ---
+{%- assign P = site.data.profile -%}
+{%- assign cur = site.data.students.students | where: "status", "current" -%}
+{%- assign done = site.data.students.students | where: "status", "completed" -%}
+{%- assign published = site.data.publications | where: "status", "published" -%}
+{%- assign accepted = site.data.publications | where: "status", "accepted" -%}
+{%- assign pre = site.data.publications | where: "status", "preprint" -%}
 
 <div class="info-box cv-actions">
-  <p>Contact: <a href="mailto:etiennegael.tajeuna@uqo.ca">etiennegael.tajeuna@uqo.ca</a></p>
+  <p>Contact: <a href="mailto:{{ P.identity.email }}">{{ P.identity.email }}</a><br><span class="cv-updated">Last updated {{ P.as_of | date: "%B %-d, %Y" }}</span></p>
   <a class="btn-download" href="{{ '/assets/cv/Etienne_Tajeuna_CV.pdf' | relative_url }}" download>
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Download CV (PDF)
   </a>
 </div>
 
-## Education
+<div class="cv-summary">
+  <div><p class="k">Position</p><p>Assistant Professor of Computer Science and Director of the Computer Science Program, Université du Québec en Outaouais. Adjunct Professor, UQAM.</p></div>
+  <div><p class="k">Research</p><p>Graph learning, co-evolving time series, survival analysis and explainable AI for dynamic complex systems; applications in cybersecurity.</p></div>
+  <div><p class="k">Record</p><p>NSERC Discovery Grant (PI, 2025–2030) · {{ cur.size }} current and {{ done.size }} former students · {{ published.size }} published papers, {{ accepted.size }} accepted, {{ pre.size }} preprints</p></div>
+</div>
+
+<nav class="cv-nav" aria-label="CV sections">
+  <a href="#appointments">Appointments</a>
+  <a href="#education">Education</a>
+  <a href="#funding">Funding</a>
+  <a href="#publications">Publications</a>
+  <a href="#supervision">Supervision</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#service">Service</a>
+  <a href="#research-experience">Research experience</a>
+  <a href="#industry">Industry</a>
+  <a href="#awards">Awards</a>
+</nav>
+
+## Academic appointments {#appointments}
+
+**Université du Québec en Outaouais (UQO)**
+- Director, Computer Science Program — since May 2026
+- Assistant Professor of Computer Science — since June 2024
+
+**Université du Québec à Montréal (UQAM)**
+- Adjunct Professor — since April 2024
+
+**Université Laval**
+- Postdoctoral Fellow in Machine Learning — January 2021 – May 2024 (supervisors: Prof. Pascal Germain and Prof. Jacques Corbeil)
+
+**Université de Sherbrooke**
+- Research Assistant — January–May 2024 (with Prof. Shengrui Wang and Prof. Djemel Ziou)
+- Lecturer — 2022–2023
+
+**McGill University, School of Continuing Studies**
+- Faculty Lecturer — 2022–2024
+
+## Education {#education}
 
 **Ph.D. in Computer Science** — Data Mining / Machine Learning<br>
 Université de Sherbrooke, Quebec, Canada · 2015–2020<br>
@@ -30,85 +76,54 @@ Université de Picardie Jules Verne, Amiens, France · 2012–2013
 **Bachelor's Degree (Licence) in Computer Science**<br>
 University of Yaoundé I, Cameroon · 2010–2011
 
-## Academic appointments
-
-**Université du Québec en Outaouais (UQO)**
-- Director, Computer Science Program — since May 2026
-- Professor of Computer Science — since Fall 2024
-
-**Université du Québec à Montréal (UQAM)**
-- Adjunct Professor — since April 2024
-
-**Université Laval**
-- Postdoctoral Fellow in Machine Learning — 2021–2023 (supervisors: Prof. Pascal Germain and Prof. Jacques Corbeil)
-
-**Université de Sherbrooke**
-- Research Assistant — January–May 2024 (with Prof. Shengrui Wang and Prof. Djemel Ziou)
-- Lecturer — 2022–2023
-
-## Teaching
-
-**Université du Québec en Outaouais** · Fall 2024 – present
-- INF4163 Database Techniques
-- INF5173 Data Mining and Data Warehousing
-- INF1473 Data Warehousing and Data Exploration
-- INF6243 Learning Techniques
-- INF6253 Semantic Web
-- INF6423 Workshop in Cybersecurity and System Reliability
-- INF6083 Special Topics – Recommender Systems
-
-**McGill University, School of Continuing Studies**
-- YCNG 235 Recommender Systems — Summer 2023, 2024
-- CCS2-505 Programming for Data Science — Fall 2022
-
-**Université de Sherbrooke**
-- IFT-599/799 Data Science — Fall 2022, 2023
-- Teaching assistant (labs and grading): IFT-187 Introduction to Relational Databases (2015, 2016), IFT-436 Algorithms and Data Structures (2015), IFT-501 Information Retrieval and Data Mining (2014)
-
-**IVADO — Institute for Data Valorization**
-- Instructor, 100 Days Data.Trek — Winter 2022: fundamentals of graph representation with R; Python programming for machine learning
-
-## Student supervision
-
-**Doctoral**
-- Sabrina Mefo Fotso — UQO, co-supervised with Prof. Luigi Logrippo — since 2026
-- René Manassé Galekwa — University of Klagenfurt, co-supervised with Dr. Jean Marie Tshimula and Prof. Kyamakya Kyandoghere — since 2024
-- Furel De Consol Teguimene — UQO, co-supervised with Prof. Rokia Missaoui — since 2026
-- Lorraine Madzontheu Tchio — UCAC–ESS, co-supervised with Prof. Rokia Missaoui and Dr. Albert Bayebeki — since 2024
-- Patrick Owusu Asante — Université de Sherbrooke, co-supervised with Prof. Armelle Brun and Prof. Shengrui Wang — 2022–2024 (completed)
-
-**Research master's**
-- Loïc Franklin Kengni Pokam — UQO — since 2026
-- Constance Lambert-Tremblay — UQO — since 2026
-- Ibrahima Diaby Sory — UQO — since 2026
-- Ahmed Fahmy Mohamed Fahmy — UQAM, co-supervised with Prof. Mohamed Bouguessa — 2022–2024 (completed)
-- Florian Philippe — Université Laval, co-supervised with Prof. Thierry Badard — 2021–2022 (completed)
-
-**Professional master's**
-- Sacko Sekou, Mohamed Menasria, Sarra Yasmine Bali — UQO — since 2026
-- Balde Chaikou, Yvana Cyllia Dongfack Chewo — UQO — since 2026
-- Missier Elman Vicinth — UQO — since 2025
-- Willy Herman Talabong Temgoua — Polytechnique Montréal, co-supervised with Prof. Tarek Ould-Bachir — 2025 (completed)
-- Djamila Benchikh — UQO, co-supervised with Prof. Mohand Said Allili — 2025 (completed)
-- Kabem Abdoul Charif Sankara — UQO — 2025 (completed)
-- Ousmane Dieye — UQO — 2024–2025 (completed)
-
-**Graduate diploma (DESS)**
-- Zineddine Makhlouf — UQO, co-supervised with Prof. Nadia Baaziz — since 2025
-- Fatou Diouf, Yaya Abdoul Sangare — UQO — since 2025
-- Lassana Soumaré — UQO — 2025–2026 (completed)
-- Soukeynatou Samb Diop — UQO — 2025 (completed)
-
-**Undergraduate**
-- Megane Tresor Tambat — UQO — since May 2026
-
-Thesis topics are listed on the [Students]({{ '/students/' | relative_url }}) page.
-
-## Research funding
+## Research funding {#funding}
 
 {% include funding.html %}
 
-## Research experience
+## Publications {#publications}
+
+{{ published.size }} published, {{ accepted.size }} accepted and {{ pre.size }} preprints. Profiles: [Google Scholar]({{ P.profiles.google_scholar.url }}) · [DBLP]({{ P.profiles.dblp.url }}) · [ORCID]({{ P.profiles.orcid.url }}).
+
+### Journals
+
+{% include pub-numbered.html type="journal" %}
+
+### Conferences
+
+{% include pub-numbered.html type="conference" %}
+
+### Preprints
+
+{% include pub-numbered.html type="preprint" %}
+
+## Student supervision {#supervision}
+
+{{ cur.size }} current and {{ done.size }} former students, as of {{ site.data.students.as_of | date: "%B %Y" }}. Research topics are also listed on the [Students]({{ '/students/' | relative_url }}) page.
+
+### Current
+
+{% include students-list.html status="current" %}
+
+### Completed
+
+{% include students-list.html status="completed" %}
+
+## Teaching {#teaching}
+
+{% for inst in site.data.teaching.institutions %}
+**{{ inst.institution }}**{% if inst.period %} · {{ inst.period }}{% endif %}
+{% for c in inst.courses %}
+- {% if c.code != "" %}{{ c.code }} {% endif %}{{ c.title }}{% if c.role == "teaching-assistant" %} (teaching assistant){% endif %}{% if c.terms and inst.period == nil %} — {{ c.terms | join: ", " }}{% endif %}{% endfor %}
+{% endfor %}
+
+## Service and peer review {#service}
+
+{% assign svc = P.service | where: "verified", true %}
+{% for s in svc %}
+- {{ s.role }}, {% if s.type == "editorial" %}*{{ s.body | replace: " (Elsevier)", "" }}* (Elsevier){% else %}{{ s.body }}{% endif %}{% endfor %}
+- Reviewer for international conferences and journals in machine learning and data mining
+
+## Research experience {#research-experience}
 
 **LARIM, Université du Québec en Outaouais** · since 2025<br>
 Collaborations with Prof. Rokia Missaoui and Prof. Nadia Baaziz on formal concept analysis, logical rule extraction, and knowledge graph modeling for image recognition.
@@ -117,12 +132,12 @@ Collaborations with Prof. Rokia Missaoui and Prof. Nadia Baaziz on formal concep
 - With Prof. Shengrui Wang: explainable models for identifying and predicting regimes in co-evolving time series, including modeling causal dependencies among synchronous series.
 - With Prof. Djemel Ziou: reinforcement learning-assisted sampling for time series clustering.
 
-**Université Laval** · 2021–2023 — Postdoctoral Fellow
+**Université Laval** · 2021–2024 — Postdoctoral Fellow
 - Graph structure representation for event prediction in georeferenced data.
 - Deep survival analysis for risk modeling.
 - Predicting the degeneration of substructures in evolving graphs.
 
-## Industry experience
+## Industry experience {#industry}
 
 **Intact Insurance**, Montreal — Applied Research Scientist · 2022–2023<br>
 Modeling insured driver behavior; spatio-temporal modeling to predict abnormal driving behavior.
@@ -139,33 +154,8 @@ Profiling customers' electricity consumption and forecasting electricity load.
 **Canada Research Chair in Applied Epistemology**, Sherbrooke — Data Engineer · 2016–2017<br>
 Database cleaning and exploration.
 
-## Service and peer review
-
-- Associate Editor, *Neurocomputing* (Elsevier)
-- Organizing Committee Member, ASONAM 2026
-- Review Committee Member, Fonds de recherche du Québec (FRQ)
-- Reviewer for international conferences and journals in machine learning and data mining
-- Community partnership with SOCODEVI (NGO) through Mitacs programs
-- Industry partnership with Hulotech through Mitacs programs
-
-## Awards and honors
+## Awards and honors {#awards}
 
 - Mitacs Elevate Fellowship (CAD $60,000) — 2020
 - Mitacs Accelerate Fellowship (CAD $30,000) — 2020
 - BMO Financial Group Academic Excellence Scholarship (CAD $2,000) — 2017
-
-## Publications
-
-For citation metrics, see [Google Scholar]({{ site.minima.social_links | where: 'title', 'Google Scholar' | map: 'url' | first }}).
-
-### Journals
-
-{% include pub-numbered.html type="journal" %}
-
-### Conferences
-
-{% include pub-numbered.html type="conference" %}
-
-### Preprints
-
-{% include pub-numbered.html type="preprint" %}

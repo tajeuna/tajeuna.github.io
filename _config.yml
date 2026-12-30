@@ -1,10 +1,14 @@
-title: "Etienne Tajeuna"
-description: "Étienne Tajeuna, Professor of Computer Science at the Université du Québec en Outaouais. Research in graph representation learning, co-evolving time series, survival analysis, and machine learning for cybersecurity."
+title: "Etienne Gael Tajeuna"
+description: "Etienne Gael Tajeuna, Assistant Professor of Computer Science and Director of the Computer Science Program at the Université du Québec en Outaouais. Research in graph representation learning, co-evolving time series, survival analysis, and cybersecurity."
 url: "https://tajeuna.github.io"
 baseurl: ""
 
+# Google Search Console HTML-tag verification: paste only the content="…" value
+# Google gives you (it is public by design). Leave empty until then.
+google_site_verification: ""
+
 author:
-  name: "Etienne Tajeuna"
+  name: "Etienne Gael Tajeuna"
   email: "etiennegael.tajeuna@uqo.ca"
 
 minima:
@@ -18,11 +22,22 @@ minima:
       url: "https://www.linkedin.com/in/tajeuna/"
     - title: Google Scholar
       icon: google-scholar
-      url: "https://scholar.google.com/citations?user=zM9JvdMAAAAJ"
+      url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ"
 
 exclude:
+  # Jekyll's defaults (restated: a custom list replaces them)
+  - vendor
+  - .bundle
+  - node_modules
   - README.md
   - .idea
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - docs
+  - private
+  - academic-presence-claude-code-tasks.md
+  - "Dossier-*.pdf"
   - MyProfile.jpeg
   - MyProfile2.jpeg
   - CV_Etienne.pdf
@@ -37,4 +52,8 @@ kramdown:
 
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "assets" }
+    values: { sitemap: false }

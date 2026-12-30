@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build the downloadable PDF CV.
 
-Reads cv/cv.yml (CV content), plus _data/publications.yml and
-_data/funding.yml (the same publication and funding data the website uses), renders cv/template.html.j2, and prints it to
-assets/cv/Etienne_Tajeuna_CV.pdf with headless Chrome.
+Reads cv/cv.yml (CV content), plus the website's shared data in _data/
+(publications.yml, funding.yml, students.yml, profile.yml), renders
+cv/template.html.j2, and prints it to assets/cv/Etienne_Tajeuna_CV.pdf with
+headless Chrome. Publications, funding, students and service therefore always
+match the website.
 
 Usage:  python3 cv/build_cv.py [--html-only]
 Requires: python3 with PyYAML and Jinja2, and Google Chrome / Chromium.
@@ -12,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -21,7 +24,61 @@ from markupsafe import Markup, escape
 ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = ROOT / "cv"
 OUT_PDF = ROOT / "assets" / "cv" / "Etienne_Tajeuna_CV.pdf"
-SCHOLAR = "https://scholar.google.com/citations?user=zM9JvdMAAAAJ"
+SCHOLAR = "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def ym(d):
+    """'2026-01' -> 'Jan 2026'; '2026' stays as is."""
+    d = str(d)
+    return f"{MONTHS[int(d[5:7]) - 1]} {d[:4]}" if len(d) == 7 else d
+
+
+def supervision(students):
+    """Group _data/students.yml into the structure the template expects."""
+    def row(s):
+        if s["status"] == "current":
+            date = f"Since {ym(s['start'])}"
+        else:
+            a, b = str(s["start"]), str(s["end"])
+            if len(a) == len(b) == 7 and a[:4] == b[:4]:          # same year: "May–Aug 2025"
+                span = f"{MONTHS[int(a[5:7]) - 1]}–{ym(b)}"
+            else:
+                span = f"{ym(a)}–{ym(b)}"
+            date = f"{span} (completed)"
+        return {"name": s["name"], "where": s["institution"], "topic": s["topic"], "date": date,
+                "cosup": " and ".join(s.get("co_supervisors") or []) or None}
+
+    def pick(level):
+        group = [x for x in students if x["level"] == level and x.get("public")]
+        current = sorted((x for x in group if x["status"] == "current"), key=lambda x: str(x["start"]), reverse=True)
+        done = sorted((x for x in group if x["status"] != "current"), key=lambda x: str(x.get("end", "")), reverse=True)
+        return [row(x) for x in current + done]   # newest first, current before completed
+
+    return [
+        {"level": "Doctoral Level", "students": pick("doctoral")},
+        {"level": "Master’s Level", "groups": [
+            {"label": "Research Master’s", "students": pick("research-masters")},
+            {"label": "Professional Master’s", "students": pick("professional-masters")},
+            {"label": "Graduate Diploma (DESS)", "students": pick("dess")},
+        ]},
+        {"level": "Undergraduate Level", "students": pick("undergraduate")},
+    ]
+
+
+def service(profile):
+    items = []
+    for s in profile["service"]:
+        if not s.get("verified"):
+            continue
+        body = s["body"]
+        if s["type"] == "editorial":
+            body = f"<em>{body.replace(' (Elsevier)', '')}</em> journal (Elsevier)"
+        items.append(f"{s['role']}, {body}.")
+    items.append("Reviewer (peer review) for international conferences and journals in machine learning and data mining.")
+    items.append("Community partnership (NGO): SOCODEVI, through Mitacs programs.")
+    items.append("Industry partnership with Hulotech through Mitacs programs.")
+    return items
 
 
 def find_chrome():
@@ -44,9 +101,14 @@ def main():
         a["total"] = sum(g["amount"] for p in a["programs"] for g in p["grants"])
         a["count"] = sum(len(p["grants"]) for p in a["programs"])
 
+    data = ROOT / "_data"
+    cv["supervision"] = supervision(yaml.safe_load((data / "students.yml").read_text(encoding="utf-8"))["students"])
+    cv["service"] = service(yaml.safe_load((data / "profile.yml").read_text(encoding="utf-8")))
+
     env = Environment(loader=FileSystemLoader(CV_DIR), autoescape=False, trim_blocks=True, lstrip_blocks=True)
     env.filters["cad"] = lambda n: f"CAD ${n:,.0f}"
-    html = env.get_template("template.html.j2").render(cv=cv, pubs=pubs, funding=funding, scholar=SCHOLAR)
+    html = env.get_template("template.html.j2").render(cv=cv, pubs=pubs, funding=funding, scholar=SCHOLAR,
+                                                     updated=date.today().strftime("%B %Y"))
 
     with tempfile.TemporaryDirectory() as tmp:
         html_path = Path(tmp) / "cv.html"
