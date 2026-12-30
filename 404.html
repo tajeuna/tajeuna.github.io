@@ -1,0 +1,18 @@
+---
+layout: page
+title: Page not found
+eyebrow: Error 404
+lead: The page you are looking for does not exist or has moved.
+permalink: /404.html
+sitemap: false
+noindex: true
+description: "This page does not exist on the website of Etienne Gael Tajeuna."
+---
+<div markdown="1" class="prose-404">
+Try one of these sections instead:
+
+- [Home]({{ '/' | relative_url }})
+{% for n in site.data.navigation %}- [{{ n.title }}]({{ n.url | relative_url }})
+{% endfor %}
+- [Download the CV (PDF)]({{ '/assets/cv/Etienne_Tajeuna_CV.pdf' | relative_url }})
+</div>

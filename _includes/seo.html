@@ -1,0 +1,108 @@
+{%- comment -%}
+  Page metadata: title, description, canonical, Open Graph, Twitter card and
+  Person JSON-LD. Facts come only from _data/profile.yml entries with
+  verified: true. Per-page values come from front matter:
+    seo_title   – title shown in search results (falls back to page.title)
+    description – meta description (falls back to site.description)
+    noindex     – true to keep a page out of search engines (404 page)
+{%- endcomment -%}
+{%- assign P = site.data.profile -%}
+{%- assign person_id = site.url | append: "/#person" -%}
+{%- assign is_home = false -%}{%- if page.url == "/" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- if is_home -%}
+  {%- assign full_title = page.seo_title | default: site.title -%}
+{%- else -%}
+  {%- assign t = page.seo_title | default: page.title -%}
+  {%- assign full_title = t | append: " | " | append: P.identity.preferred_name -%}
+{%- endif -%}
+{%- assign desc = page.description | default: site.description | strip_html | strip_newlines | strip -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign img = "/assets/img/profile@2x.jpg" | absolute_url -%}
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ desc | escape }}" />
+  <meta name="author" content="{{ P.identity.preferred_name }}" />
+{%- if page.noindex %}
+  <meta name="robots" content="noindex, follow" />
+{%- else %}
+  <link rel="canonical" href="{{ canonical }}" />
+{%- endif %}
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32" />
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+  <meta name="theme-color" content="#0f766e" />
+{%- if site.google_site_verification and site.google_site_verification != "" %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
+{%- endif %}
+
+  <meta property="og:site_name" content="{{ P.identity.preferred_name }}" />
+  <meta property="og:title" content="{{ full_title | escape }}" />
+  <meta property="og:description" content="{{ desc | escape }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="en_CA" />
+{%- if is_home %}
+  <meta property="og:type" content="profile" />
+  <meta property="profile:first_name" content="Etienne Gael" />
+  <meta property="profile:last_name" content="Tajeuna" />
+{%- else %}
+  <meta property="og:type" content="website" />
+{%- endif %}
+  <meta property="og:image" content="{{ img }}" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="1280" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="{{ P.portrait.alt }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ full_title | escape }}" />
+  <meta name="twitter:description" content="{{ desc | escape }}" />
+  <meta name="twitter:image" content="{{ img }}" />
+  <meta name="twitter:image:alt" content="{{ P.portrait.alt }}" />
+{%- unless page.noindex %}
+{%- capture same_as -%}
+  {%- for pr in P.profiles -%}{%- assign v = pr[1] -%}
+    {%- if v.verified and v.url != "" and v.show != false and pr[0] != "website" -%}{{ v.url }}|{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture job_titles -%}
+  {%- for a in P.current_appointments -%}{%- if a.verified and a.institution contains "Outaouais" -%}{{ a.title }}|{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture knows -%}
+  {%- for pl in P.research.pillars -%}{%- for tp in pl.topics -%}{{ tp }}|{%- endfor -%}{%- endfor -%}Cybersecurity|
+{%- endcapture %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ person_id }}",
+        "name": "{{ P.identity.preferred_name }}",
+        "alternateName": {{ P.identity.name_variants | jsonify }},
+        "honorificSuffix": "{{ P.identity.credentials }}",
+        "url": "{{ site.url }}/",
+        "image": "{{ img }}",
+        "email": "mailto:{{ P.identity.email }}",
+        "jobTitle": {{ job_titles | strip | split: "|" | jsonify }},
+        "worksFor": {
+          "@type": "CollegeOrUniversity",
+          "name": "Université du Québec en Outaouais",
+          "alternateName": "UQO",
+          "url": "https://uqo.ca/"
+        },
+        "knowsAbout": {{ knows | strip | split: "|" | jsonify }},
+        "sameAs": {{ same_as | strip | split: "|" | jsonify }}
+      },
+      {
+        "@type": "{% if is_home %}ProfilePage{% else %}WebPage{% endif %}",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ full_title | jsonify }},
+        "description": {{ desc | jsonify }},
+        "inLanguage": "en",
+        "isPartOf": { "@type": "WebSite", "@id": "{{ site.url }}/#website", "url": "{{ site.url }}/", "name": "{{ P.identity.preferred_name }}" },
+        {% if is_home %}"mainEntity"{% else %}"about"{% endif %}: { "@id": "{{ person_id }}" }
+      }
+    ]
+  }
+  </script>
+{%- endunless %}
