@@ -86,13 +86,15 @@
   venue: "ASONAM 2026"
 
 - type: conference
-  status: accepted
+  status: published
   verified: true
   year: 2026
   title: "Contextual Stance-Aware Semantic Graph Learning for Fake News Detection"
-  themes: [explainable-graph-intelligence]
+  themes: [explainable-graph-intelligence, cybersecurity]
   authors: "D. Benchikh, M. S. Allili, E. Tajeuna"
-  venue: "Canadian AI 2026"
+  venue: "Canadian AI 2026, PMLR 318, pp. 1005–1011"
+  url: "https://proceedings.mlr.press/v318/benchikh26a.html"
+  link_label: "PMLR"
 
 - type: conference
   status: published

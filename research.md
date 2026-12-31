@@ -160,11 +160,17 @@ A growing part of my program addresses the security of networks and information 
 <p>Graph models for differentially private data analysis and the protection of information systems.</p>
 </div>
 
+<div class="card">
+<div class="card-icon">📰</div>
+<h3>Disinformation detection</h3>
+<p>Stance-aware semantic graph learning for the early detection of emerging false narratives.</p>
+</div>
+
 </div>
 
 #### Track record in cybersecurity
 
-- **Publications**: *Causal Graph Modeling of Network Traffic for Early Cyberattack Prediction* (FPS 2025, LNCS); *Adversarial Ensemble Framework: Leveraging GANs for Robust Intrusion Detection in IoT Networks* (CRiSIS 2025, LNCS)
+- **Publications**: *Causal Graph Modeling of Network Traffic for Early Cyberattack Prediction* (FPS 2025, LNCS); *Adversarial Ensemble Framework: Leveraging GANs for Robust Intrusion Detection in IoT Networks* (CRiSIS 2025, LNCS); *Contextual Stance-Aware Semantic Graph Learning for Fake News Detection* (Canadian AI 2026, PMLR)
 - **Funding**: Co-Investigator, IMC² project on graph models for differentially private data analysis and the protection of information systems (2026–2027, CAD $72,000)
 - **Teaching**: INF6423 Workshop in Cybersecurity and System Reliability (UQO)
 - **Supervision**: graph-based network intrusion detection (DESS, 2025–2026); graph-based contextual modeling of security logs (professional master's, Polytechnique Montréal, 2025)
@@ -177,7 +183,7 @@ A growing part of my program addresses the security of networks and information 
 <div class="card">
 <div class="card-icon">🕸️</div>
 <h3>Social media</h3>
-<p>Sentiment dynamics, user attitudes, self-harm prediction, and disinformation detection.</p>
+<p>Sentiment dynamics, user attitudes, and self-harm prediction.</p>
 </div>
 
 <div class="card">
