@@ -39,7 +39,7 @@ current_appointments:
     location: "Gatineau, Quebec, Canada"
     title: "Assistant Professor of Computer Science"
     rank: "Assistant Professor"            # owner-confirmed 2026-12-30 (professeur adjoint)
-    start: "2024"                          # June vs Fall 2024 still open
+    start: "2024-05"                       # owner-confirmed 2026-12-30
     verified: true
   - institution: "Université du Québec en Outaouais (UQO)"
     title: "Director, Computer Science Program"   # owner-confirmed wording 2026-12-30
@@ -47,9 +47,9 @@ current_appointments:
     start: "2026-05"
     verified: true
   - institution: "Université du Québec à Montréal (UQAM)"
-    title: "Adjunct Professor"
+    title: "Adjunct Professor (professeur associé)"   # owner-confirmed wording 2026-12-30
     start: "2024-04"
-    verified: false
+    verified: true
 
 past_appointments:
   - { institution: "Université Laval", title: "Postdoctoral Fellow in Machine Learning", start: "2021-01", end: "2024-05",
@@ -124,7 +124,7 @@ profiles:
   website:         { label: "Website", url: "https://tajeuna.github.io/", verified: true }
   institutional:   { label: "UQO profile", url: "https://uqo.ca/profil/tajeet01", verified: true }  # owner-provided 2026-12-30
   orcid:           { label: "ORCID", url: "https://orcid.org/0000-0002-0295-1446", verified: true }  # owner-confirmed 2026-12-30; record outdated (SAP 2016 only, 7 works) — update in Task 07
-  google_scholar:  { label: "Google Scholar", url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ", verified: true }  # live profile (verified uqo.ca email, linked from UQO page); zM9JvdMAAAAJ returned 404 on 2026-12-30
+  google_scholar:  { label: "Google Scholar", url: "https://scholar.google.com/citations?user=KMJ0lxsAAAAJ", verified: true }  # canonical, owner-confirmed 2026-12-30 (zM9JvdMAAAAJ no longer exists)
   dblp:            { label: "DBLP", url: "https://dblp.org/pers/hd/t/Tajeuna:Etienne_Gael", verified: true }  # owner-confirmed 2026-12-30; replace with dblp.org/pid/… form when known; likely missing post-2023 papers
   researchgate:    { label: "ResearchGate", url: "https://www.researchgate.net/profile/Etienne-Tajeuna-2", verified: true }  # owner-provided 2026-12-30
   linkedin:        { label: "LinkedIn", url: "https://www.linkedin.com/in/tajeuna/", verified: true }  # owner-confirmed 2026-12-30
