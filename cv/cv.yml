@@ -34,13 +34,13 @@ employment:
       - place: "Université du Québec en Outaouais (UQO)"
         items:
           - { text: "Director, Computer Science Program", date: "Since May 2026" }
-          - { text: "Assistant Professor of Computer Science", date: "Since June 2024" }
+          - { text: "Assistant Professor of Computer Science", date: "Since May 2024" }
           - text: "Courses taught:"
             date: "Fall 2024 - present"
             detail: "INF4163 (Database Techniques), INF5173 (Data Mining and Data Warehousing), INF1473 (Data Warehousing and Data Exploration), INF6243 (Learning Techniques), INF6253 (Semantic Web), INF6423 (Workshop in Cybersecurity and System Reliability), INF6083 (Special Topics – Recommender Systems)."
       - place: "Université du Québec à Montréal (UQAM)"
         items:
-          - { text: "Adjunct Professor", date: "Since April 2024" }
+          - { text: "Adjunct Professor (professeur associé)", date: "Since April 2024" }
   - title: "Postdoctoral Fellow"
     blocks:
       - place: "Université Laval"

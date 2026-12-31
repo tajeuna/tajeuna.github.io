@@ -23,7 +23,7 @@ description: "Curriculum vitae of Etienne Gael Tajeuna, Ph.D.: appointments, edu
 </div>
 
 <div class="cv-summary">
-  <div><p class="k">Position</p><p>Assistant Professor of Computer Science and Director of the Computer Science Program, Université du Québec en Outaouais. Adjunct Professor, UQAM.</p></div>
+  <div><p class="k">Position</p><p>Assistant Professor of Computer Science and Director of the Computer Science Program, Université du Québec en Outaouais. Adjunct Professor (professeur associé), UQAM.</p></div>
   <div><p class="k">Research</p><p>Graph learning, co-evolving time series, survival analysis and explainable AI for dynamic complex systems; applications in cybersecurity.</p></div>
   <div><p class="k">Record</p><p>NSERC Discovery Grant (PI, 2025–2030) · {{ cur.size }} current and {{ done.size }} former students · {{ published.size }} published papers, {{ accepted.size }} accepted, {{ pre.size }} preprints</p></div>
 </div>
@@ -45,10 +45,10 @@ description: "Curriculum vitae of Etienne Gael Tajeuna, Ph.D.: appointments, edu
 
 **Université du Québec en Outaouais (UQO)**
 - Director, Computer Science Program — since May 2026
-- Assistant Professor of Computer Science — since June 2024
+- Assistant Professor of Computer Science — since May 2024
 
 **Université du Québec à Montréal (UQAM)**
-- Adjunct Professor — since April 2024
+- Adjunct Professor (professeur associé) — since April 2024
 
 **Université Laval**
 - Postdoctoral Fellow in Machine Learning — January 2021 – May 2024 (supervisors: Prof. Pascal Germain and Prof. Jacques Corbeil)
